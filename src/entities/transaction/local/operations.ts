@@ -7,6 +7,7 @@ import {
 import { categoryRepository } from '@/entities/category/local/repository'
 import type { RateDto } from '@/entities/exchange-rate'
 import { tagRepository } from '@/entities/tag/local/repository'
+import { db } from '@/shared/lib/local-storage/db'
 import { generateTempEntityId } from '@/shared/lib/local-storage/temp-id'
 import type {
   CreateTransactionDto,
@@ -53,66 +54,62 @@ export const transactionLocalApi = {
     const { data, rates, settingsCurrency, settings } = input
     const tempId = generateTempEntityId()
 
-    const account = await accountRepository.getById(data.account)
-    if (!account) {
-      throw new Error('Account not found')
-    }
+    const result = await db.transaction(
+      'rw',
+      [db.accounts, db.categories, db.tags, db.transactions, db.outbox],
+      async () => {
+        const account = await accountRepository.getById(data.account)
+        if (!account) throw new Error('Account not found')
 
-    const category = await categoryRepository.getById(data.category)
+        const category = await categoryRepository.getById(data.category)
+        if (!category) throw new Error('Category not found')
 
-    if (!category) {
-      throw new Error('Category not found')
-    }
+        const tagList = await Promise.all(
+          (data.tags ?? []).map((id) => tagRepository.getById(id))
+        )
+        const tags = tagList.filter((tag) => tag !== null)
 
-    const tagList = await Promise.all(
-      (data.tags ?? []).map((id) => tagRepository.getById(id))
+        const targetCurrency = resolveTargetCurrency(settingsCurrency, account)
+        const summaryCurrency = resolveSummaryCurrency(settings, account)
+        const transaction = buildPlaceholderTransaction({
+          id: tempId,
+          account,
+          category,
+          tags,
+          type: data.type,
+          comment: data.comment,
+          amountRaw: data.amount,
+          scale: data.scale,
+          date: data.date ?? '',
+          rates,
+          targetCurrency,
+        })
+
+        const signedDelta = getSignedTransactionAmountRaw(data.type, data.amount)
+        const updatedAccount = applyTransactionDeltaToAccount(
+          account,
+          signedDelta,
+          rates,
+          targetCurrency,
+          data.scale
+        )
+
+        await accountRepository.save(updatedAccount)
+        const summary = calculateAccountsSummary(
+          await accountRepository.getAll(),
+          rates,
+          targetCurrency,
+          summaryCurrency
+        )
+        await transactionRepository.save(transaction)
+        await enqueueCreateTransaction(tempId, data)
+
+        return { transaction, accounts: [updatedAccount], summary }
+      }
     )
-    const tags = tagList.filter((t): t is NonNullable<typeof t> => t !== null)
 
-    const targetCurrency = resolveTargetCurrency(settingsCurrency, account)
-    const summaryCurrency = resolveSummaryCurrency(settings, account)
-
-    const transaction = buildPlaceholderTransaction({
-      id: tempId,
-      account,
-      category,
-      tags,
-      type: data.type,
-      comment: data.comment,
-      amountRaw: data.amount,
-      scale: data.scale,
-      date: data.date ?? '',
-      rates,
-      targetCurrency,
-    })
-
-    await transactionRepository.save(transaction)
-    await enqueueCreateTransaction(tempId, data)
     void syncCoordinator.syncNow()
-
-    const signedDelta = getSignedTransactionAmountRaw(data.type, data.amount)
-    const updatedAccount = applyTransactionDeltaToAccount(
-      account,
-      signedDelta,
-      rates,
-      targetCurrency
-    )
-
-    await accountRepository.save(updatedAccount)
-
-    const allAccounts = await accountRepository.getAll()
-    const summary = calculateAccountsSummary(
-      allAccounts,
-      rates,
-      targetCurrency,
-      summaryCurrency
-    )
-
-    return {
-      transaction,
-      accounts: [updatedAccount],
-      summary,
-    }
+    return result
   },
 
   async update(

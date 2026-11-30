@@ -1,7 +1,6 @@
-import { convertMoneyAmount } from '@/shared/lib/money/utils/convertMoneyAmount'
-import { toDecimal } from '@/shared/lib/money/utils/toDecimal'
+import { convertMoneyAmount, fromMinorUnits, sumMoney, toDecimal, toMinorUnits } from '@/shared/lib/money'
 import type { RateDto } from '@/entities/exchange-rate'
-import type { MoneyViewCurrencyDto } from '@/shared/lib/money/types'
+import type { MoneyViewCurrencyDto } from '@/shared/lib/money'
 import type {
   AccountDto,
   AccountSummaryDto,
@@ -13,23 +12,26 @@ export function getSignedTransactionAmountRaw(
   type: TransactionDtoType,
   amountRaw: number
 ): number {
-  return type === 'expense' ? -amountRaw : amountRaw
+  return type === 'expense' ? -Math.abs(amountRaw) : Math.abs(amountRaw)
 }
 
 export function applyTransactionDeltaToAccount(
   account: AccountDto,
   signedDeltaRaw: number,
   rates: RateDto[],
-  targetCurrency: MoneyViewCurrencyDto
+  targetCurrency: MoneyViewCurrencyDto,
+  deltaScale = account.balance.original.scale
 ): AccountDto {
-  const originalRaw = account.balance.original.raw + signedDeltaRaw
-  const { scale, currency } = account.balance.original
-
-  const original = {
-    ...account.balance.original,
-    raw: originalRaw,
-    value: toDecimal(originalRaw, scale),
-  }
+  const previous = account.balance.original
+  const delta = toMinorUnits(
+    fromMinorUnits({ raw: signedDeltaRaw, scale: deltaScale }),
+    previous.scale
+  )
+  const original = sumMoney([
+    previous,
+    { ...delta, currency: previous.currency },
+  ], previous.currency, previous.scale)
+  const { raw: originalRaw, scale, currency } = original
 
   const converted =
     convertMoneyAmount({
@@ -53,7 +55,7 @@ export function calculateAccountsSummary(
   targetCurrency: MoneyViewCurrencyDto,
   summaryCurrency: CurrencyDto
 ): AccountSummaryDto {
-  let totalRaw = 0
+  const amounts = []
 
   for (const account of accounts) {
     if (account.excluded) continue
@@ -67,11 +69,11 @@ export function calculateAccountsSummary(
     })
 
     if (converted) {
-      totalRaw += converted.raw
+      amounts.push(converted)
     }
   }
 
-  const scale = targetCurrency.decimal_digits
+  const { raw: totalRaw, scale } = sumMoney(amounts, targetCurrency)
 
   return {
     total_raw: totalRaw,

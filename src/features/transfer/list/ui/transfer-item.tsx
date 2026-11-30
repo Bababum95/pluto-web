@@ -6,7 +6,7 @@ import { Separator } from '@/shared/ui/separator'
 import { useAppSelector } from '@/app/store'
 import { selectAccountById } from '@/entities/account'
 import { Balance } from '@/features/money'
-import { toDecimal } from '@/shared/lib/money/utils/toDecimal'
+import { toDecimal } from '@/shared/lib/money'
 import type { TransferDto } from '@/entities/transfer'
 
 type TransferItemProps = TransferDto & {

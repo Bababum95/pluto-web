@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
-import { toDecimal } from '@/shared/lib/money/utils/toDecimal'
+import { DEFAULT_CURRENCY } from '@/shared/lib/money'
 
 import {
   createTransaction,
@@ -10,6 +10,7 @@ import {
   setCurrent,
 } from './async-thunks'
 import type { TransactionState, TransactionDto } from './types'
+import { sumTransactionsInCurrency } from './sum-transactions'
 
 const initialState: TransactionState = {
   transactions: [],
@@ -18,8 +19,11 @@ const initialState: TransactionState = {
   status: 'idle',
 }
 
-const countTotal = (transactions: TransactionDto[]) => {
-  return transactions.reduce((acc, t) => acc + t.amount.converted.raw, 0)
+function summarize(transactions: TransactionDto[]): NonNullable<TransactionState['summary']> {
+  const currency = transactions[0]?.amount.converted.currency
+  if (!currency) return { total: 0, total_raw: 0, scale: 0, currency: DEFAULT_CURRENCY }
+  const total = sumTransactionsInCurrency(transactions, currency)
+  return { total: total.value, total_raw: total.raw, scale: total.scale, currency }
 }
 
 export const transactionSlice = createSlice({
@@ -28,6 +32,7 @@ export const transactionSlice = createSlice({
   reducers: {
     setTransactions: (state, action: PayloadAction<TransactionDto[]>) => {
       state.transactions = action.payload
+      state.summary = summarize(state.transactions)
     },
     addTransaction: (state, action: PayloadAction<TransactionDto>) => {
       const exists = state.transactions.find((t) => t.id === action.payload.id)
@@ -36,6 +41,7 @@ export const transactionSlice = createSlice({
       } else {
         state.transactions.push(action.payload)
       }
+      state.summary = summarize(state.transactions)
     },
     updateTransactionLocal: (state, action: PayloadAction<TransactionDto>) => {
       const idx = state.transactions.findIndex(
@@ -44,14 +50,17 @@ export const transactionSlice = createSlice({
       if (idx !== -1) {
         state.transactions[idx] = action.payload
       }
+      state.summary = summarize(state.transactions)
     },
     removeTransaction: (state, action: PayloadAction<string>) => {
       state.transactions = state.transactions.filter(
         (t) => t.id !== action.payload
       )
+      state.summary = summarize(state.transactions)
     },
     clearTransactions: (state) => {
       state.transactions = []
+      state.summary = null
     },
   },
   extraReducers: (builder) => {
@@ -69,16 +78,7 @@ export const transactionSlice = createSlice({
       .addCase(fetchTransactions.fulfilled, (state, action) => {
         state.status = 'success'
         state.transactions = action.payload
-        const data = action.payload[0]?.amount?.converted
-        const scale = data?.scale ?? 0
-
-        const total_raw = countTotal(action.payload)
-        state.summary = {
-          scale,
-          total_raw,
-          total: toDecimal(total_raw, scale),
-          currency: data?.currency,
-        }
+        state.summary = summarize(state.transactions)
       })
       .addCase(fetchTransactions.rejected, (state, action) => {
         if (action.error.name === 'AbortError') {
@@ -97,21 +97,7 @@ export const transactionSlice = createSlice({
         const transaction = action.payload.transaction
         state.transactions.unshift(transaction)
 
-        if (state.summary) {
-          const total_raw = countTotal(state.transactions)
-          state.summary = {
-            ...state.summary,
-            total_raw,
-            total: toDecimal(total_raw, transaction.amount.converted.scale),
-          }
-        } else {
-          state.summary = {
-            scale: transaction.amount.converted.scale,
-            total_raw: transaction.amount.converted.raw,
-            total: transaction.amount.converted.value,
-            currency: transaction.amount.converted.currency,
-          }
-        }
+        state.summary = summarize(state.transactions)
       })
       .addCase(createTransaction.rejected, (state) => {
         state.status = 'failed'
@@ -121,12 +107,14 @@ export const transactionSlice = createSlice({
         const idx = state.transactions.findIndex((t) => t.id === transaction.id)
         if (idx !== -1) {
           state.transactions[idx] = transaction
+          state.summary = summarize(state.transactions)
         }
       })
       .addCase(deleteTransaction.fulfilled, (state, action) => {
         state.transactions = state.transactions.filter(
           (t) => t.id !== action.meta.arg
         )
+        state.summary = summarize(state.transactions)
       })
       .addCase(setCurrent.pending, (state, action) => {
         if (action.meta.arg !== state.current?.id) {

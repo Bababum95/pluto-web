@@ -1,8 +1,18 @@
 import { describe, it, expect } from 'vitest'
 
-import { formatBalance } from '../formatBalance'
+import { formatBalance } from '@/shared/lib/money'
 
 describe('formatBalance', () => {
+  it('places the minus sign before the currency symbol in en-US', () => {
+    expect(
+      formatBalance({
+        balance: '-0.25',
+        currency: { code: 'USD', decimal_digits: 2 },
+        locale: 'en-US',
+      })
+    ).toBe('-$0.25')
+  })
+
   it('formats crypto code with decimal fallback', () => {
     const result = formatBalance({
       balance: 1234.56789,

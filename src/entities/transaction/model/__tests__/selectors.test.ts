@@ -8,10 +8,12 @@ import type { RootState } from '@/app/store'
 import {
   selectTransactionsByCategory,
   selectTransactionsByDay,
+  selectTransactionsSummary,
 } from '../selectors'
 import { createMockTransaction } from '@/testing/data/transaction'
 import { mockCategory, createMockCategory } from '@/testing/data/category'
 import { mockCurrency } from '@/testing/data/currency'
+import { mockSettings } from '@/testing/data/settings'
 
 const currencyRef = {
   id: mockCurrency.id,
@@ -35,8 +37,93 @@ function state(transaction: RootState['transaction']): RootState {
   return { transaction } as RootState
 }
 
+function transactionWithAmount(
+  id: string,
+  raw: number,
+  scale: number,
+  currency = currencyRef
+) {
+  const amount = { raw, scale, value: raw / 10 ** scale, currency }
+  return createMockTransaction({
+    id,
+    amount: { original: amount, converted: amount },
+  })
+}
+
 describe('transaction selectors', () => {
+  const unconvertedEuro = transactionWithAmount('tx-without-rate', 700, 2, {
+    id: 'eur',
+    code: 'EUR',
+    symbol: '€',
+    decimal_digits: 2,
+  })
+  const mixedCurrencies: RootState = {
+    ...state(
+      makeTransactionState([
+        transactionWithAmount('tx-usd', 1000, 2),
+        unconvertedEuro,
+      ])
+    ),
+    exchangeRate: { rates: [], status: 'success' },
+    settings: { settings: mockSettings, status: 'success' },
+  }
+  const fractionalCents = state(
+    makeTransactionState(
+      ['tx-1', 'tx-2'].map((id) => {
+        const tx = transactionWithAmount(id, 4, 3)
+        return {
+          ...tx,
+          amount: {
+            original: tx.amount.original,
+            converted: { raw: 0, scale: 2, value: 0, currency: currencyRef },
+          },
+        }
+      })
+    )
+  )
+
+  it('uses the settings currency when the newest transaction has no conversion', () => {
+    const s: RootState = {
+      ...mixedCurrencies,
+      transaction: {
+        ...mixedCurrencies.transaction,
+        transactions: [...mixedCurrencies.transaction.transactions].reverse(),
+        summary: {
+          total: 7,
+          total_raw: 700,
+          scale: 2,
+          currency: unconvertedEuro.amount.original.currency,
+        },
+      },
+    }
+
+    expect(selectTransactionsSummary(s)).toMatchObject({
+      total: 10,
+      currency: { code: 'USD' },
+    })
+    expect(selectTransactionsByCategory(s)[0]).toMatchObject({ total: 1000, scale: 2 })
+    expect(selectTransactionsByDay(s)[0].total).toMatchObject({
+      raw: 1000,
+      scale: 2,
+      currency: { code: 'USD' },
+    })
+  })
+
   describe('selectTransactionsByCategory', () => {
+    it('keeps the category total from combining USD and unconverted EUR', () => {
+      const groups = selectTransactionsByCategory(mixedCurrencies)
+      const totals = groups.map(({ total, scale }) => total / 10 ** scale)
+
+      expect(totals).toContain(10)
+      expect(totals).not.toContain(17)
+    })
+
+    it('adds fractional cents before rounding the category total', () => {
+      const [group] = selectTransactionsByCategory(fractionalCents)
+
+      expect(group.total / 10 ** group.scale).toBeCloseTo(0.01, 2)
+    })
+
     it('returns empty array when transactions list is empty', () => {
       const s = state(makeTransactionState([]))
       expect(selectTransactionsByCategory(s)).toEqual([])
@@ -167,6 +254,25 @@ describe('transaction selectors', () => {
   })
 
   describe('selectTransactionsByDay', () => {
+    it('keeps both transactions visible when one currency is unconverted', () => {
+      const groups = selectTransactionsByDay(mixedCurrencies)
+      const transactions = groups.flatMap(({ list }) => list)
+      const totals = groups.map(({ total }) => total.raw / 10 ** total.scale)
+
+      expect(transactions.map(({ id }) => id)).toEqual([
+        'tx-usd',
+        'tx-without-rate',
+      ])
+      expect(totals).toContain(10)
+      expect(totals).not.toContain(17)
+    })
+
+    it('adds fractional cents before rounding the daily total', () => {
+      const [group] = selectTransactionsByDay(fractionalCents)
+
+      expect(group.total.raw / 10 ** group.total.scale).toBeCloseTo(0.01, 2)
+    })
+
     it('returns empty array when transactions list is empty', () => {
       const s = state(makeTransactionState([]))
       expect(selectTransactionsByDay(s)).toEqual([])

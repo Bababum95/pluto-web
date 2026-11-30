@@ -102,6 +102,7 @@ export type TagControllerCreateQueryResult = NonNullable<Awaited<ReturnType<type
 export type TagControllerCreateQueryError = ErrorType<void>
 
 
+/** @summary Create a new tag */
 export function useTagControllerCreate<TData = Awaited<ReturnType<typeof tagControllerCreate>>, TError = ErrorType<void>>(
  createTagDto: BodyType<CreateTagDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof tagControllerCreate>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -112,6 +113,7 @@ export function useTagControllerCreate<TData = Awaited<ReturnType<typeof tagCont
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Create a new tag */
 export function useTagControllerCreate<TData = Awaited<ReturnType<typeof tagControllerCreate>>, TError = ErrorType<void>>(
  createTagDto: BodyType<CreateTagDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof tagControllerCreate>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -122,14 +124,12 @@ export function useTagControllerCreate<TData = Awaited<ReturnType<typeof tagCont
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Create a new tag */
 export function useTagControllerCreate<TData = Awaited<ReturnType<typeof tagControllerCreate>>, TError = ErrorType<void>>(
  createTagDto: BodyType<CreateTagDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof tagControllerCreate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Create a new tag
- */
-
+/** @summary Create a new tag */
 export function useTagControllerCreate<TData = Awaited<ReturnType<typeof tagControllerCreate>>, TError = ErrorType<void>>(
  createTagDto: BodyType<CreateTagDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof tagControllerCreate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
@@ -199,9 +199,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type TagControllerFindAllMutationError = ErrorType<unknown>
 
 
-    /**
- * @summary Get all tags for the current user
- */
+    /** @summary Get all tags for the current user */
 export const useTagControllerFindAll = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof tagControllerFindAll>>, TError,void, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -264,9 +262,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type TagControllerFindOneMutationError = ErrorType<void>
     export type TagControllerFindOneMutationVariables = {id: string}
 
-    /**
- * @summary Get a tag by ID
- */
+    /** @summary Get a tag by ID */
 export const useTagControllerFindOne = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof tagControllerFindOne>>, TError,TagControllerFindOneMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -329,6 +325,7 @@ export type TagControllerUpdateQueryResult = NonNullable<Awaited<ReturnType<type
 export type TagControllerUpdateQueryError = ErrorType<void>
 
 
+/** @summary Update a tag by ID */
 export function useTagControllerUpdate<TData = Awaited<ReturnType<typeof tagControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateTagDto: BodyType<UpdateTagDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof tagControllerUpdate>>, TError, TData>> & Pick<
@@ -340,6 +337,7 @@ export function useTagControllerUpdate<TData = Awaited<ReturnType<typeof tagCont
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Update a tag by ID */
 export function useTagControllerUpdate<TData = Awaited<ReturnType<typeof tagControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateTagDto: BodyType<UpdateTagDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof tagControllerUpdate>>, TError, TData>> & Pick<
@@ -351,15 +349,13 @@ export function useTagControllerUpdate<TData = Awaited<ReturnType<typeof tagCont
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Update a tag by ID */
 export function useTagControllerUpdate<TData = Awaited<ReturnType<typeof tagControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateTagDto: BodyType<UpdateTagDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof tagControllerUpdate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Update a tag by ID
- */
-
+/** @summary Update a tag by ID */
 export function useTagControllerUpdate<TData = Awaited<ReturnType<typeof tagControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateTagDto: BodyType<UpdateTagDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof tagControllerUpdate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
@@ -425,6 +421,7 @@ export type TagControllerRemoveQueryResult = NonNullable<Awaited<ReturnType<type
 export type TagControllerRemoveQueryError = ErrorType<void>
 
 
+/** @summary Delete a tag by ID */
 export function useTagControllerRemove<TData = Awaited<ReturnType<typeof tagControllerRemove>>, TError = ErrorType<void>>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof tagControllerRemove>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -435,6 +432,7 @@ export function useTagControllerRemove<TData = Awaited<ReturnType<typeof tagCont
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Delete a tag by ID */
 export function useTagControllerRemove<TData = Awaited<ReturnType<typeof tagControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof tagControllerRemove>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -445,14 +443,12 @@ export function useTagControllerRemove<TData = Awaited<ReturnType<typeof tagCont
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Delete a tag by ID */
 export function useTagControllerRemove<TData = Awaited<ReturnType<typeof tagControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof tagControllerRemove>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Delete a tag by ID
- */
-
+/** @summary Delete a tag by ID */
 export function useTagControllerRemove<TData = Awaited<ReturnType<typeof tagControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof tagControllerRemove>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient

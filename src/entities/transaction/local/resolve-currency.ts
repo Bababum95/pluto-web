@@ -3,7 +3,7 @@ import type {
   CurrencyDto,
   SettingsDto,
 } from '@/shared/api/generated/model'
-import type { MoneyViewCurrencyDto } from '@/shared/lib/money/types'
+import type { MoneyViewCurrencyDto } from '@/shared/lib/money'
 
 type SettingsCurrency =
   | CurrencyDto

@@ -102,6 +102,7 @@ export type RegularPaymentControllerCreateQueryResult = NonNullable<Awaited<Retu
 export type RegularPaymentControllerCreateQueryError = ErrorType<void>
 
 
+/** @summary Create a new regular payment template */
 export function useRegularPaymentControllerCreate<TData = Awaited<ReturnType<typeof regularPaymentControllerCreate>>, TError = ErrorType<void>>(
  createRegularPaymentDto: BodyType<CreateRegularPaymentDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof regularPaymentControllerCreate>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -112,6 +113,7 @@ export function useRegularPaymentControllerCreate<TData = Awaited<ReturnType<typ
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Create a new regular payment template */
 export function useRegularPaymentControllerCreate<TData = Awaited<ReturnType<typeof regularPaymentControllerCreate>>, TError = ErrorType<void>>(
  createRegularPaymentDto: BodyType<CreateRegularPaymentDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof regularPaymentControllerCreate>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -122,14 +124,12 @@ export function useRegularPaymentControllerCreate<TData = Awaited<ReturnType<typ
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Create a new regular payment template */
 export function useRegularPaymentControllerCreate<TData = Awaited<ReturnType<typeof regularPaymentControllerCreate>>, TError = ErrorType<void>>(
  createRegularPaymentDto: BodyType<CreateRegularPaymentDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof regularPaymentControllerCreate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Create a new regular payment template
- */
-
+/** @summary Create a new regular payment template */
 export function useRegularPaymentControllerCreate<TData = Awaited<ReturnType<typeof regularPaymentControllerCreate>>, TError = ErrorType<void>>(
  createRegularPaymentDto: BodyType<CreateRegularPaymentDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof regularPaymentControllerCreate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
@@ -199,9 +199,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type RegularPaymentControllerFindAllMutationError = ErrorType<unknown>
 
 
-    /**
- * @summary Get all regular payments for the current user
- */
+    /** @summary Get all regular payments for the current user */
 export const useRegularPaymentControllerFindAll = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof regularPaymentControllerFindAll>>, TError,void, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -264,9 +262,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type RegularPaymentControllerFindOneMutationError = ErrorType<void>
     export type RegularPaymentControllerFindOneMutationVariables = {id: string}
 
-    /**
- * @summary Get a regular payment by ID
- */
+    /** @summary Get a regular payment by ID */
 export const useRegularPaymentControllerFindOne = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof regularPaymentControllerFindOne>>, TError,RegularPaymentControllerFindOneMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -329,6 +325,7 @@ export type RegularPaymentControllerUpdateQueryResult = NonNullable<Awaited<Retu
 export type RegularPaymentControllerUpdateQueryError = ErrorType<void>
 
 
+/** @summary Update a regular payment by ID */
 export function useRegularPaymentControllerUpdate<TData = Awaited<ReturnType<typeof regularPaymentControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateRegularPaymentDto: BodyType<UpdateRegularPaymentDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof regularPaymentControllerUpdate>>, TError, TData>> & Pick<
@@ -340,6 +337,7 @@ export function useRegularPaymentControllerUpdate<TData = Awaited<ReturnType<typ
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Update a regular payment by ID */
 export function useRegularPaymentControllerUpdate<TData = Awaited<ReturnType<typeof regularPaymentControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateRegularPaymentDto: BodyType<UpdateRegularPaymentDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof regularPaymentControllerUpdate>>, TError, TData>> & Pick<
@@ -351,15 +349,13 @@ export function useRegularPaymentControllerUpdate<TData = Awaited<ReturnType<typ
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Update a regular payment by ID */
 export function useRegularPaymentControllerUpdate<TData = Awaited<ReturnType<typeof regularPaymentControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateRegularPaymentDto: BodyType<UpdateRegularPaymentDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof regularPaymentControllerUpdate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Update a regular payment by ID
- */
-
+/** @summary Update a regular payment by ID */
 export function useRegularPaymentControllerUpdate<TData = Awaited<ReturnType<typeof regularPaymentControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateRegularPaymentDto: BodyType<UpdateRegularPaymentDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof regularPaymentControllerUpdate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
@@ -425,6 +421,7 @@ export type RegularPaymentControllerRemoveQueryResult = NonNullable<Awaited<Retu
 export type RegularPaymentControllerRemoveQueryError = ErrorType<void>
 
 
+/** @summary Delete a regular payment by ID */
 export function useRegularPaymentControllerRemove<TData = Awaited<ReturnType<typeof regularPaymentControllerRemove>>, TError = ErrorType<void>>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof regularPaymentControllerRemove>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -435,6 +432,7 @@ export function useRegularPaymentControllerRemove<TData = Awaited<ReturnType<typ
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Delete a regular payment by ID */
 export function useRegularPaymentControllerRemove<TData = Awaited<ReturnType<typeof regularPaymentControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof regularPaymentControllerRemove>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -445,14 +443,12 @@ export function useRegularPaymentControllerRemove<TData = Awaited<ReturnType<typ
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Delete a regular payment by ID */
 export function useRegularPaymentControllerRemove<TData = Awaited<ReturnType<typeof regularPaymentControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof regularPaymentControllerRemove>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Delete a regular payment by ID
- */
-
+/** @summary Delete a regular payment by ID */
 export function useRegularPaymentControllerRemove<TData = Awaited<ReturnType<typeof regularPaymentControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof regularPaymentControllerRemove>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient

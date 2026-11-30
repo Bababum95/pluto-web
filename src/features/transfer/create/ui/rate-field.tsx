@@ -1,10 +1,9 @@
-import Decimal from 'decimal.js'
+import { parseInputDecimal, sanitizeDecimal } from '@/shared/lib/numbers'
 import { useMemo, type FC } from 'react'
 
-import { Field, FieldLabel } from '@/shared/ui/field'
+import { Field, FieldError, FieldLabel } from '@/shared/ui/field'
 import { Input, type InputProps } from '@/shared/ui/input'
-import { sanitizeDecimal } from '@/shared/lib/money/utils/sanitizeDecimal'
-import { DEFAULT_CURRENCY } from '@/shared/lib/money/constants'
+import { DEFAULT_CURRENCY } from '@/shared/lib/money'
 import { stringIsValid } from '@/shared/lib'
 import { selectAccounts } from '@/entities/account'
 import { selectExchangeRates } from '@/entities/exchange-rate'
@@ -16,6 +15,7 @@ import { calculateTransferRate } from '../../lib/calculateTransferRate'
 
 type Props = Omit<InputProps, 'onChange'> & {
   label: string
+  errorMessage?: string
   onChange: (value: string) => void
   fromAmount?: string | null
   toAmount?: string | null
@@ -34,6 +34,7 @@ const getCurrencyCode = (accounts: AccountDto[], account: string): string => {
 
 export const RateField: FC<Props> = ({
   label,
+  errorMessage,
   onChange,
   value,
   fromAccount,
@@ -50,9 +51,9 @@ export const RateField: FC<Props> = ({
   const placeholder = useMemo<string>(() => {
     if (stringIsValid(value)) return value as string
 
-    const feeDecimal = fee ? new Decimal(fee) : null
-    const fromDecimal = fromAmount ? new Decimal(fromAmount) : null
-    const toDecimal = toAmount ? new Decimal(toAmount) : null
+    const feeDecimal = parseInputDecimal(fee ?? '')
+    const fromDecimal = parseInputDecimal(fromAmount ?? '')
+    const toDecimal = parseInputDecimal(toAmount ?? '')
 
     const rate = calculateTransferRate({
       rates,
@@ -95,8 +96,10 @@ export const RateField: FC<Props> = ({
         size="sm"
         onChange={(evt) => onChange(sanitizeDecimal(evt.target.value))}
         value={value}
+        aria-invalid={!!errorMessage}
         {...props}
       />
+      <FieldError>{errorMessage}</FieldError>
     </Field>
   )
 }

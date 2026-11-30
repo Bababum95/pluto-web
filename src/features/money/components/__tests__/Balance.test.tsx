@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 
-import { DEFAULT_CURRENCY } from '@/shared/lib/money/constants'
+import { DEFAULT_CURRENCY } from '@/shared/lib/money'
 
 import { Balance } from '../Balance'
 

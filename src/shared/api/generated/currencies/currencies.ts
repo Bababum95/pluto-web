@@ -102,6 +102,7 @@ export type CurrencyControllerCreateQueryResult = NonNullable<Awaited<ReturnType
 export type CurrencyControllerCreateQueryError = ErrorType<unknown>
 
 
+/** @summary Create a new currency */
 export function useCurrencyControllerCreate<TData = Awaited<ReturnType<typeof currencyControllerCreate>>, TError = ErrorType<unknown>>(
  createCurrencyDto: BodyType<CreateCurrencyDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof currencyControllerCreate>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -112,6 +113,7 @@ export function useCurrencyControllerCreate<TData = Awaited<ReturnType<typeof cu
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Create a new currency */
 export function useCurrencyControllerCreate<TData = Awaited<ReturnType<typeof currencyControllerCreate>>, TError = ErrorType<unknown>>(
  createCurrencyDto: BodyType<CreateCurrencyDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof currencyControllerCreate>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -122,14 +124,12 @@ export function useCurrencyControllerCreate<TData = Awaited<ReturnType<typeof cu
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Create a new currency */
 export function useCurrencyControllerCreate<TData = Awaited<ReturnType<typeof currencyControllerCreate>>, TError = ErrorType<unknown>>(
  createCurrencyDto: BodyType<CreateCurrencyDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof currencyControllerCreate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Create a new currency
- */
-
+/** @summary Create a new currency */
 export function useCurrencyControllerCreate<TData = Awaited<ReturnType<typeof currencyControllerCreate>>, TError = ErrorType<unknown>>(
  createCurrencyDto: BodyType<CreateCurrencyDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof currencyControllerCreate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
@@ -199,9 +199,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type CurrencyControllerFindAllMutationError = ErrorType<unknown>
 
 
-    /**
- * @summary Get all currencies
- */
+    /** @summary Get all currencies */
 export const useCurrencyControllerFindAll = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof currencyControllerFindAll>>, TError,void, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -264,9 +262,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type CurrencyControllerFindOneMutationError = ErrorType<void>
     export type CurrencyControllerFindOneMutationVariables = {id: string}
 
-    /**
- * @summary Get a currency by ID
- */
+    /** @summary Get a currency by ID */
 export const useCurrencyControllerFindOne = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof currencyControllerFindOne>>, TError,CurrencyControllerFindOneMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -329,6 +325,7 @@ export type CurrencyControllerUpdateQueryResult = NonNullable<Awaited<ReturnType
 export type CurrencyControllerUpdateQueryError = ErrorType<void>
 
 
+/** @summary Update a currency by ID */
 export function useCurrencyControllerUpdate<TData = Awaited<ReturnType<typeof currencyControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateCurrencyDto: BodyType<UpdateCurrencyDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof currencyControllerUpdate>>, TError, TData>> & Pick<
@@ -340,6 +337,7 @@ export function useCurrencyControllerUpdate<TData = Awaited<ReturnType<typeof cu
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Update a currency by ID */
 export function useCurrencyControllerUpdate<TData = Awaited<ReturnType<typeof currencyControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateCurrencyDto: BodyType<UpdateCurrencyDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof currencyControllerUpdate>>, TError, TData>> & Pick<
@@ -351,15 +349,13 @@ export function useCurrencyControllerUpdate<TData = Awaited<ReturnType<typeof cu
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Update a currency by ID */
 export function useCurrencyControllerUpdate<TData = Awaited<ReturnType<typeof currencyControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateCurrencyDto: BodyType<UpdateCurrencyDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof currencyControllerUpdate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Update a currency by ID
- */
-
+/** @summary Update a currency by ID */
 export function useCurrencyControllerUpdate<TData = Awaited<ReturnType<typeof currencyControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateCurrencyDto: BodyType<UpdateCurrencyDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof currencyControllerUpdate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
@@ -425,6 +421,7 @@ export type CurrencyControllerRemoveQueryResult = NonNullable<Awaited<ReturnType
 export type CurrencyControllerRemoveQueryError = ErrorType<void>
 
 
+/** @summary Delete a currency by ID */
 export function useCurrencyControllerRemove<TData = Awaited<ReturnType<typeof currencyControllerRemove>>, TError = ErrorType<void>>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof currencyControllerRemove>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -435,6 +432,7 @@ export function useCurrencyControllerRemove<TData = Awaited<ReturnType<typeof cu
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Delete a currency by ID */
 export function useCurrencyControllerRemove<TData = Awaited<ReturnType<typeof currencyControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof currencyControllerRemove>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -445,14 +443,12 @@ export function useCurrencyControllerRemove<TData = Awaited<ReturnType<typeof cu
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Delete a currency by ID */
 export function useCurrencyControllerRemove<TData = Awaited<ReturnType<typeof currencyControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof currencyControllerRemove>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Delete a currency by ID
- */
-
+/** @summary Delete a currency by ID */
 export function useCurrencyControllerRemove<TData = Awaited<ReturnType<typeof currencyControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof currencyControllerRemove>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
@@ -517,6 +513,7 @@ export type CurrencyControllerSyncQueryResult = NonNullable<Awaited<ReturnType<t
 export type CurrencyControllerSyncQueryError = ErrorType<void>
 
 
+/** @summary Sync currencies from external API */
 export function useCurrencyControllerSync<TData = Awaited<ReturnType<typeof currencyControllerSync>>, TError = ErrorType<void>>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof currencyControllerSync>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -527,6 +524,7 @@ export function useCurrencyControllerSync<TData = Awaited<ReturnType<typeof curr
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Sync currencies from external API */
 export function useCurrencyControllerSync<TData = Awaited<ReturnType<typeof currencyControllerSync>>, TError = ErrorType<void>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof currencyControllerSync>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -537,14 +535,12 @@ export function useCurrencyControllerSync<TData = Awaited<ReturnType<typeof curr
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Sync currencies from external API */
 export function useCurrencyControllerSync<TData = Awaited<ReturnType<typeof currencyControllerSync>>, TError = ErrorType<void>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof currencyControllerSync>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Sync currencies from external API
- */
-
+/** @summary Sync currencies from external API */
 export function useCurrencyControllerSync<TData = Awaited<ReturnType<typeof currencyControllerSync>>, TError = ErrorType<void>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof currencyControllerSync>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient

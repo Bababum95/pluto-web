@@ -1,5 +1,4 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { syncCoordinator } from '../sync-coordinator'
 import { outboxProcessor } from '../outbox-processor'
 import { sessionRepository } from '../session-repository'
 
@@ -7,13 +6,16 @@ vi.mock('../outbox-processor')
 vi.mock('../session-repository')
 
 describe('SyncCoordinator', () => {
+  let syncCoordinator: typeof import('../sync-coordinator').syncCoordinator
   let onlineEventListener: ((event: Event) => void) | null = null
   let offlineEventListener: ((event: Event) => void) | null = null
 
-  beforeEach(() => {
+  beforeEach(async () => {
     vi.clearAllMocks()
-    syncCoordinator.clearEntityHandlers()
+    vi.resetModules()
     vi.useFakeTimers()
+    onlineEventListener = null
+    offlineEventListener = null
 
     // Mock window.addEventListener
     vi.spyOn(window, 'addEventListener').mockImplementation(
@@ -49,10 +51,14 @@ describe('SyncCoordinator', () => {
       lastSyncAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     })
+
+    const module = await import('../sync-coordinator')
+    syncCoordinator = module.syncCoordinator
   })
 
-  afterEach(() => {
+  afterEach(async () => {
     syncCoordinator.stop()
+    await vi.advanceTimersByTimeAsync(0)
     vi.useRealTimers()
     vi.restoreAllMocks()
   })
@@ -101,29 +107,20 @@ describe('SyncCoordinator', () => {
       expect(syncFn).toHaveBeenCalledTimes(1)
     })
 
-    // TODO: Fix fake timer issues with async operations
-    it.skip('should schedule periodic sync every 5 minutes', async () => {
+    it('should schedule periodic sync every 5 minutes', async () => {
       const syncFn = vi.fn().mockResolvedValue(undefined)
       syncCoordinator.registerEntity('user', syncFn)
 
       syncCoordinator.start()
 
-      // Wait for initial sync
-      await vi.waitFor(() => {
-        expect(syncFn).toHaveBeenCalledTimes(1)
-      })
+      await vi.advanceTimersByTimeAsync(0)
+      expect(syncFn).toHaveBeenCalledTimes(1)
 
-      // Advance 5 minutes
-      vi.advanceTimersByTime(5 * 60 * 1000)
-      await vi.waitFor(() => {
-        expect(syncFn).toHaveBeenCalledTimes(2)
-      })
+      await vi.advanceTimersByTimeAsync(5 * 60 * 1000)
+      expect(syncFn).toHaveBeenCalledTimes(2)
 
-      // Advance another 5 minutes
-      vi.advanceTimersByTime(5 * 60 * 1000)
-      await vi.waitFor(() => {
-        expect(syncFn).toHaveBeenCalledTimes(3)
-      })
+      await vi.advanceTimersByTimeAsync(5 * 60 * 1000)
+      expect(syncFn).toHaveBeenCalledTimes(3)
     })
   })
 
@@ -142,25 +139,17 @@ describe('SyncCoordinator', () => {
       )
     })
 
-    // TODO: Fix fake timer issues with async operations
-    it.skip('should clear sync interval', async () => {
+    it('should clear sync interval', async () => {
       const syncFn = vi.fn().mockResolvedValue(undefined)
       syncCoordinator.registerEntity('user', syncFn)
 
       syncCoordinator.start()
-      await vi.waitFor(() => {
-        expect(syncFn).toHaveBeenCalledTimes(1)
-      })
+      await vi.advanceTimersByTimeAsync(0)
+      expect(syncFn).toHaveBeenCalledTimes(1)
 
       syncCoordinator.stop()
-
-      // Advance time - should not trigger sync
-      syncFn.mockClear()
-      vi.advanceTimersByTime(10 * 60 * 1000)
-      await new Promise((resolve) => setTimeout(resolve, 100))
-
-      // Only initial sync should have happened
-      expect(syncFn).not.toHaveBeenCalled()
+      await vi.advanceTimersByTimeAsync(10 * 60 * 1000)
+      expect(syncFn).toHaveBeenCalledTimes(1)
     })
 
     it('should be safe to call stop when not running', () => {
@@ -228,13 +217,13 @@ describe('SyncCoordinator', () => {
       expect(slowSyncFn).toHaveBeenCalledTimes(1)
     })
 
-    // TODO: Fix navigator.onLine mocking issues
-    it.skip('should not sync if offline', async () => {
+    it('should not sync if offline', async () => {
       Object.defineProperty(navigator, 'onLine', { value: false })
 
       const syncFn = vi.fn().mockResolvedValue(undefined)
       syncCoordinator.registerEntity('user', syncFn)
 
+      syncCoordinator.start()
       await syncCoordinator.syncNow()
 
       expect(syncFn).not.toHaveBeenCalled()
@@ -252,8 +241,7 @@ describe('SyncCoordinator', () => {
       expect(outboxProcessor.processPending).toHaveBeenCalled()
     })
 
-    // TODO: Fix async state timing - isSyncing state mismatch
-    it.skip('should emit sync events', async () => {
+    it('should emit sync events', async () => {
       const callback = vi.fn()
       syncCoordinator.onSyncStateChange(callback)
 
@@ -294,39 +282,29 @@ describe('SyncCoordinator', () => {
   })
 
   describe('online/offline handling', () => {
-    // TODO: Fix event listener mocking - syncFn not being called
-    it.skip('should trigger sync when going online', async () => {
+    it('should trigger sync when going online', async () => {
       const syncFn = vi.fn().mockResolvedValue(undefined)
       syncCoordinator.registerEntity('user', syncFn)
 
+      Object.defineProperty(navigator, 'onLine', { value: false })
       syncCoordinator.start()
-      await vi.waitFor(() => {
-        expect(syncFn).toHaveBeenCalledTimes(1)
-      })
+      expect(syncFn).not.toHaveBeenCalled()
 
-      // Clear initial sync
-      syncFn.mockClear()
-
-      // Simulate going online
-      Object.defineProperty(navigator, 'onLine', {
-        value: true,
-        writable: true,
-      })
+      Object.defineProperty(navigator, 'onLine', { value: true })
       onlineEventListener?.(new Event('online'))
-
-      await vi.waitFor(() => {
-        expect(syncFn).toHaveBeenCalled()
-      })
+      await vi.advanceTimersByTimeAsync(0)
+      expect(syncFn).toHaveBeenCalledTimes(1)
     })
 
-    // TODO: Fix event listener mocking - callback not being called
-    it.skip('should emit online event', () => {
+    it('should emit online event', async () => {
       const callback = vi.fn()
+      Object.defineProperty(navigator, 'onLine', { value: false })
+      syncCoordinator.start()
       syncCoordinator.onSyncStateChange(callback)
 
-      syncCoordinator.start()
-
+      Object.defineProperty(navigator, 'onLine', { value: true })
       onlineEventListener?.(new Event('online'))
+      await vi.advanceTimersByTimeAsync(0)
 
       expect(callback).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -335,14 +313,15 @@ describe('SyncCoordinator', () => {
       )
     })
 
-    // TODO: Fix event listener mocking - callback not being called
-    it.skip('should emit offline event', () => {
+    it('should emit offline event', async () => {
       const callback = vi.fn()
+      syncCoordinator.start()
+      await vi.advanceTimersByTimeAsync(0)
       syncCoordinator.onSyncStateChange(callback)
 
-      syncCoordinator.start()
-
+      Object.defineProperty(navigator, 'onLine', { value: false })
       offlineEventListener?.(new Event('offline'))
+      await vi.advanceTimersByTimeAsync(0)
 
       expect(callback).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -351,18 +330,13 @@ describe('SyncCoordinator', () => {
       )
     })
 
-    // TODO: Fix fake timer issues with async operations
-    it.skip('should not sync while offline', async () => {
+    it('should not sync while offline', async () => {
       const syncFn = vi.fn().mockResolvedValue(undefined)
       syncCoordinator.registerEntity('user', syncFn)
 
       syncCoordinator.start()
-      await vi.waitFor(() => {
-        expect(syncFn).toHaveBeenCalledTimes(1)
-      })
-
-      // Clear initial sync
-      syncFn.mockClear()
+      await vi.advanceTimersByTimeAsync(0)
+      expect(syncFn).toHaveBeenCalledTimes(1)
 
       // Go offline
       Object.defineProperty(navigator, 'onLine', {
@@ -371,17 +345,13 @@ describe('SyncCoordinator', () => {
       })
       offlineEventListener?.(new Event('offline'))
 
-      // Advance time - should not trigger sync
-      vi.advanceTimersByTime(5 * 60 * 1000)
-      await new Promise((resolve) => setTimeout(resolve, 100))
-
-      expect(syncFn).not.toHaveBeenCalled()
+      await vi.advanceTimersByTimeAsync(5 * 60 * 1000)
+      expect(syncFn).toHaveBeenCalledTimes(1)
     })
   })
 
   describe('registerEntity', () => {
-    // TODO: Fix singleton state issues - handlers not being called
-    it.skip('should allow registering multiple entities', async () => {
+    it('should allow registering multiple entities', async () => {
       const userSyncFn = vi.fn().mockResolvedValue(undefined)
       const categorySyncFn = vi.fn().mockResolvedValue(undefined)
 
@@ -394,8 +364,7 @@ describe('SyncCoordinator', () => {
       expect(categorySyncFn).toHaveBeenCalled()
     })
 
-    // TODO: Fix singleton state issues - handler2 not being called
-    it.skip('should overwrite existing handler for same entity', async () => {
+    it('should overwrite existing handler for same entity', async () => {
       const handler1 = vi.fn().mockResolvedValue(undefined)
       const handler2 = vi.fn().mockResolvedValue(undefined)
 

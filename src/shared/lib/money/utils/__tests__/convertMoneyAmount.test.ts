@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
 
-import { convertMoneyAmount } from '../convertMoneyAmount'
+import { convertMoneyAmount } from '@/shared/lib/money'
 import type { RateDto } from '@/entities/exchange-rate'
-import type { MoneyViewCurrencyDto } from '@/shared/lib/money/types'
+import type { MoneyViewCurrencyDto } from '@/shared/lib/money'
 
 const ts = '2021-01-01T10:00:00.000Z'
 

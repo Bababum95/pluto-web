@@ -102,6 +102,7 @@ export type RateControllerCreateQueryResult = NonNullable<Awaited<ReturnType<typ
 export type RateControllerCreateQueryError = ErrorType<unknown>
 
 
+/** @summary Create a new rate */
 export function useRateControllerCreate<TData = Awaited<ReturnType<typeof rateControllerCreate>>, TError = ErrorType<unknown>>(
  createRateDto: BodyType<CreateRateDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof rateControllerCreate>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -112,6 +113,7 @@ export function useRateControllerCreate<TData = Awaited<ReturnType<typeof rateCo
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Create a new rate */
 export function useRateControllerCreate<TData = Awaited<ReturnType<typeof rateControllerCreate>>, TError = ErrorType<unknown>>(
  createRateDto: BodyType<CreateRateDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof rateControllerCreate>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -122,14 +124,12 @@ export function useRateControllerCreate<TData = Awaited<ReturnType<typeof rateCo
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Create a new rate */
 export function useRateControllerCreate<TData = Awaited<ReturnType<typeof rateControllerCreate>>, TError = ErrorType<unknown>>(
  createRateDto: BodyType<CreateRateDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof rateControllerCreate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Create a new rate
- */
-
+/** @summary Create a new rate */
 export function useRateControllerCreate<TData = Awaited<ReturnType<typeof rateControllerCreate>>, TError = ErrorType<unknown>>(
  createRateDto: BodyType<CreateRateDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof rateControllerCreate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
@@ -199,9 +199,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type RateControllerFindAllMutationError = ErrorType<unknown>
 
 
-    /**
- * @summary Get all rates
- */
+    /** @summary Get all rates */
 export const useRateControllerFindAll = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof rateControllerFindAll>>, TError,void, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -264,9 +262,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type RateControllerFindByCodeMutationError = ErrorType<void>
     export type RateControllerFindByCodeMutationVariables = {code: string}
 
-    /**
- * @summary Get a rate by currency code
- */
+    /** @summary Get a rate by currency code */
 export const useRateControllerFindByCode = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof rateControllerFindByCode>>, TError,RateControllerFindByCodeMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -329,9 +325,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type RateControllerFindOneMutationError = ErrorType<void>
     export type RateControllerFindOneMutationVariables = {id: string}
 
-    /**
- * @summary Get a rate by ID
- */
+    /** @summary Get a rate by ID */
 export const useRateControllerFindOne = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof rateControllerFindOne>>, TError,RateControllerFindOneMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -394,6 +388,7 @@ export type RateControllerUpdateQueryResult = NonNullable<Awaited<ReturnType<typ
 export type RateControllerUpdateQueryError = ErrorType<void>
 
 
+/** @summary Update a rate by ID */
 export function useRateControllerUpdate<TData = Awaited<ReturnType<typeof rateControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateRateDto: BodyType<UpdateRateDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof rateControllerUpdate>>, TError, TData>> & Pick<
@@ -405,6 +400,7 @@ export function useRateControllerUpdate<TData = Awaited<ReturnType<typeof rateCo
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Update a rate by ID */
 export function useRateControllerUpdate<TData = Awaited<ReturnType<typeof rateControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateRateDto: BodyType<UpdateRateDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof rateControllerUpdate>>, TError, TData>> & Pick<
@@ -416,15 +412,13 @@ export function useRateControllerUpdate<TData = Awaited<ReturnType<typeof rateCo
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Update a rate by ID */
 export function useRateControllerUpdate<TData = Awaited<ReturnType<typeof rateControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateRateDto: BodyType<UpdateRateDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof rateControllerUpdate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Update a rate by ID
- */
-
+/** @summary Update a rate by ID */
 export function useRateControllerUpdate<TData = Awaited<ReturnType<typeof rateControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateRateDto: BodyType<UpdateRateDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof rateControllerUpdate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
@@ -490,6 +484,7 @@ export type RateControllerRemoveQueryResult = NonNullable<Awaited<ReturnType<typ
 export type RateControllerRemoveQueryError = ErrorType<void>
 
 
+/** @summary Delete a rate by ID */
 export function useRateControllerRemove<TData = Awaited<ReturnType<typeof rateControllerRemove>>, TError = ErrorType<void>>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof rateControllerRemove>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -500,6 +495,7 @@ export function useRateControllerRemove<TData = Awaited<ReturnType<typeof rateCo
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Delete a rate by ID */
 export function useRateControllerRemove<TData = Awaited<ReturnType<typeof rateControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof rateControllerRemove>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -510,14 +506,12 @@ export function useRateControllerRemove<TData = Awaited<ReturnType<typeof rateCo
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Delete a rate by ID */
 export function useRateControllerRemove<TData = Awaited<ReturnType<typeof rateControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof rateControllerRemove>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Delete a rate by ID
- */
-
+/** @summary Delete a rate by ID */
 export function useRateControllerRemove<TData = Awaited<ReturnType<typeof rateControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof rateControllerRemove>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient

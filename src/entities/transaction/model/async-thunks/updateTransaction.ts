@@ -2,7 +2,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit'
 
 import dayjs from '@/shared/lib/date/dayjs'
 import { LOCAL_DATA_MODE } from '@/shared/lib/local-storage/config'
-import { parseDecimal } from '@/shared/lib/money/utils/parseDecimal'
+import { parseDecimal } from '@/shared/lib/money'
 import { accountsPatched } from '@/entities/account'
 import type { AppDispatch, RootState } from '@/app/store'
 

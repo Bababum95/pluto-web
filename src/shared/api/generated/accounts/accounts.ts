@@ -109,6 +109,7 @@ export type AccountControllerCreateQueryResult = NonNullable<Awaited<ReturnType<
 export type AccountControllerCreateQueryError = ErrorType<void>
 
 
+/** @summary Create a new account */
 export function useAccountControllerCreate<TData = Awaited<ReturnType<typeof accountControllerCreate>>, TError = ErrorType<void>>(
  createAccountDto: BodyType<CreateAccountDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof accountControllerCreate>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -119,6 +120,7 @@ export function useAccountControllerCreate<TData = Awaited<ReturnType<typeof acc
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Create a new account */
 export function useAccountControllerCreate<TData = Awaited<ReturnType<typeof accountControllerCreate>>, TError = ErrorType<void>>(
  createAccountDto: BodyType<CreateAccountDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof accountControllerCreate>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -129,14 +131,12 @@ export function useAccountControllerCreate<TData = Awaited<ReturnType<typeof acc
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Create a new account */
 export function useAccountControllerCreate<TData = Awaited<ReturnType<typeof accountControllerCreate>>, TError = ErrorType<void>>(
  createAccountDto: BodyType<CreateAccountDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof accountControllerCreate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Create a new account
- */
-
+/** @summary Create a new account */
 export function useAccountControllerCreate<TData = Awaited<ReturnType<typeof accountControllerCreate>>, TError = ErrorType<void>>(
  createAccountDto: BodyType<CreateAccountDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof accountControllerCreate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
@@ -206,9 +206,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type AccountControllerFindAllMutationError = ErrorType<unknown>
 
 
-    /**
- * @summary Get all accounts for the current user
- */
+    /** @summary Get all accounts for the current user */
 export const useAccountControllerFindAll = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof accountControllerFindAll>>, TError,void, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -271,9 +269,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type AccountControllerGetSummaryMutationError = ErrorType<void>
 
 
-    /**
- * @summary Get total balance of all accounts in user currency
- */
+    /** @summary Get total balance of all accounts in user currency */
 export const useAccountControllerGetSummary = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof accountControllerGetSummary>>, TError,void, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -336,9 +332,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type AccountControllerFindOneMutationError = ErrorType<void>
     export type AccountControllerFindOneMutationVariables = {id: string}
 
-    /**
- * @summary Get an account by ID
- */
+    /** @summary Get an account by ID */
 export const useAccountControllerFindOne = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof accountControllerFindOne>>, TError,AccountControllerFindOneMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -401,6 +395,7 @@ export type AccountControllerUpdateQueryResult = NonNullable<Awaited<ReturnType<
 export type AccountControllerUpdateQueryError = ErrorType<void>
 
 
+/** @summary Update an account by ID */
 export function useAccountControllerUpdate<TData = Awaited<ReturnType<typeof accountControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateAccountDto: BodyType<UpdateAccountDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof accountControllerUpdate>>, TError, TData>> & Pick<
@@ -412,6 +407,7 @@ export function useAccountControllerUpdate<TData = Awaited<ReturnType<typeof acc
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Update an account by ID */
 export function useAccountControllerUpdate<TData = Awaited<ReturnType<typeof accountControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateAccountDto: BodyType<UpdateAccountDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof accountControllerUpdate>>, TError, TData>> & Pick<
@@ -423,15 +419,13 @@ export function useAccountControllerUpdate<TData = Awaited<ReturnType<typeof acc
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Update an account by ID */
 export function useAccountControllerUpdate<TData = Awaited<ReturnType<typeof accountControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateAccountDto: BodyType<UpdateAccountDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof accountControllerUpdate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Update an account by ID
- */
-
+/** @summary Update an account by ID */
 export function useAccountControllerUpdate<TData = Awaited<ReturnType<typeof accountControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateAccountDto: BodyType<UpdateAccountDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof accountControllerUpdate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
@@ -497,6 +491,7 @@ export type AccountControllerRemoveQueryResult = NonNullable<Awaited<ReturnType<
 export type AccountControllerRemoveQueryError = ErrorType<void>
 
 
+/** @summary Delete an account by ID */
 export function useAccountControllerRemove<TData = Awaited<ReturnType<typeof accountControllerRemove>>, TError = ErrorType<void>>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof accountControllerRemove>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -507,6 +502,7 @@ export function useAccountControllerRemove<TData = Awaited<ReturnType<typeof acc
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Delete an account by ID */
 export function useAccountControllerRemove<TData = Awaited<ReturnType<typeof accountControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof accountControllerRemove>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -517,14 +513,12 @@ export function useAccountControllerRemove<TData = Awaited<ReturnType<typeof acc
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Delete an account by ID */
 export function useAccountControllerRemove<TData = Awaited<ReturnType<typeof accountControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof accountControllerRemove>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Delete an account by ID
- */
-
+/** @summary Delete an account by ID */
 export function useAccountControllerRemove<TData = Awaited<ReturnType<typeof accountControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof accountControllerRemove>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
@@ -591,6 +585,7 @@ export type AccountControllerReorderQueryResult = NonNullable<Awaited<ReturnType
 export type AccountControllerReorderQueryError = ErrorType<void>
 
 
+/** @summary Reorder accounts by providing list of account IDs (index = order) */
 export function useAccountControllerReorder<TData = Awaited<ReturnType<typeof accountControllerReorder>>, TError = ErrorType<void>>(
  reorderAccountsDto: BodyType<ReorderAccountsDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof accountControllerReorder>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -601,6 +596,7 @@ export function useAccountControllerReorder<TData = Awaited<ReturnType<typeof ac
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Reorder accounts by providing list of account IDs (index = order) */
 export function useAccountControllerReorder<TData = Awaited<ReturnType<typeof accountControllerReorder>>, TError = ErrorType<void>>(
  reorderAccountsDto: BodyType<ReorderAccountsDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof accountControllerReorder>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -611,14 +607,12 @@ export function useAccountControllerReorder<TData = Awaited<ReturnType<typeof ac
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Reorder accounts by providing list of account IDs (index = order) */
 export function useAccountControllerReorder<TData = Awaited<ReturnType<typeof accountControllerReorder>>, TError = ErrorType<void>>(
  reorderAccountsDto: BodyType<ReorderAccountsDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof accountControllerReorder>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Reorder accounts by providing list of account IDs (index = order)
- */
-
+/** @summary Reorder accounts by providing list of account IDs (index = order) */
 export function useAccountControllerReorder<TData = Awaited<ReturnType<typeof accountControllerReorder>>, TError = ErrorType<void>>(
  reorderAccountsDto: BodyType<ReorderAccountsDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof accountControllerReorder>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
@@ -683,6 +677,7 @@ export type AccountControllerToggleExcludedQueryResult = NonNullable<Awaited<Ret
 export type AccountControllerToggleExcludedQueryError = ErrorType<void>
 
 
+/** @summary Toggle account excluded from total balance */
 export function useAccountControllerToggleExcluded<TData = Awaited<ReturnType<typeof accountControllerToggleExcluded>>, TError = ErrorType<void>>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof accountControllerToggleExcluded>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -693,6 +688,7 @@ export function useAccountControllerToggleExcluded<TData = Awaited<ReturnType<ty
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Toggle account excluded from total balance */
 export function useAccountControllerToggleExcluded<TData = Awaited<ReturnType<typeof accountControllerToggleExcluded>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof accountControllerToggleExcluded>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -703,14 +699,12 @@ export function useAccountControllerToggleExcluded<TData = Awaited<ReturnType<ty
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Toggle account excluded from total balance */
 export function useAccountControllerToggleExcluded<TData = Awaited<ReturnType<typeof accountControllerToggleExcluded>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof accountControllerToggleExcluded>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Toggle account excluded from total balance
- */
-
+/** @summary Toggle account excluded from total balance */
 export function useAccountControllerToggleExcluded<TData = Awaited<ReturnType<typeof accountControllerToggleExcluded>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof accountControllerToggleExcluded>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient

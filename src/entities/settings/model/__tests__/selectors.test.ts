@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { configureStore } from '@reduxjs/toolkit'
 
 import { createMockSettings, mockSettings } from '@/testing/data/settings'
-import { DEFAULT_CURRENCY } from '@/shared/lib/money/constants'
+import { DEFAULT_CURRENCY } from '@/shared/lib/money'
 import type { RootState } from '@/app/store'
 
 import settingsReducer, { setSettings } from '../settings.slice'

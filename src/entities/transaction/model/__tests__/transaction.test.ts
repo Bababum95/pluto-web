@@ -107,6 +107,26 @@ describe('transaction slice', () => {
       expect(state.summary!.scale).toBe(0)
     })
 
+    it('loads transactions even when a missing rate leaves one amount in its original currency', () => {
+      const euroAmount = {
+        raw: 700,
+        scale: 2,
+        value: 7,
+        currency: { id: 'eur', code: 'EUR', symbol: '€', decimal_digits: 2 },
+      }
+      const unconverted = createMockTransaction({
+        id: 'tx-without-rate',
+        amount: { original: euroAmount, converted: euroAmount },
+      })
+      const list = [tx1, unconverted]
+      const action = fetchTransactions.fulfilled(list, 'req-1', undefined)
+      const state = transactionReducer(undefined, action)
+
+      expect(state.status).toBe('success')
+      expect(state.transactions).toEqual(list)
+      expect(state.summary?.total).not.toBe(17)
+    })
+
     it('pending with clear: true clears transactions and resets summary total', () => {
       let state = transactionReducer(
         undefined,

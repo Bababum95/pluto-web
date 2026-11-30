@@ -103,6 +103,7 @@ export type AuthControllerRegisterQueryResult = NonNullable<Awaited<ReturnType<t
 export type AuthControllerRegisterQueryError = ErrorType<void>
 
 
+/** @summary Register a new user; returns user and Bearer token (store token, send in Authorization header). */
 export function useAuthControllerRegister<TData = Awaited<ReturnType<typeof authControllerRegister>>, TError = ErrorType<void>>(
  registerDto: BodyType<RegisterDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof authControllerRegister>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -113,6 +114,7 @@ export function useAuthControllerRegister<TData = Awaited<ReturnType<typeof auth
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Register a new user; returns user and Bearer token (store token, send in Authorization header). */
 export function useAuthControllerRegister<TData = Awaited<ReturnType<typeof authControllerRegister>>, TError = ErrorType<void>>(
  registerDto: BodyType<RegisterDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof authControllerRegister>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -123,14 +125,12 @@ export function useAuthControllerRegister<TData = Awaited<ReturnType<typeof auth
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Register a new user; returns user and Bearer token (store token, send in Authorization header). */
 export function useAuthControllerRegister<TData = Awaited<ReturnType<typeof authControllerRegister>>, TError = ErrorType<void>>(
  registerDto: BodyType<RegisterDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof authControllerRegister>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Register a new user; returns user and Bearer token (store token, send in Authorization header).
- */
-
+/** @summary Register a new user; returns user and Bearer token (store token, send in Authorization header). */
 export function useAuthControllerRegister<TData = Awaited<ReturnType<typeof authControllerRegister>>, TError = ErrorType<void>>(
  registerDto: BodyType<RegisterDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof authControllerRegister>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
@@ -197,6 +197,7 @@ export type AuthControllerLoginQueryResult = NonNullable<Awaited<ReturnType<type
 export type AuthControllerLoginQueryError = ErrorType<void>
 
 
+/** @summary Login with email and password; returns user and Bearer token (store token, send in Authorization header). */
 export function useAuthControllerLogin<TData = Awaited<ReturnType<typeof authControllerLogin>>, TError = ErrorType<void>>(
  loginDto: BodyType<LoginDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof authControllerLogin>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -207,6 +208,7 @@ export function useAuthControllerLogin<TData = Awaited<ReturnType<typeof authCon
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Login with email and password; returns user and Bearer token (store token, send in Authorization header). */
 export function useAuthControllerLogin<TData = Awaited<ReturnType<typeof authControllerLogin>>, TError = ErrorType<void>>(
  loginDto: BodyType<LoginDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof authControllerLogin>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -217,14 +219,12 @@ export function useAuthControllerLogin<TData = Awaited<ReturnType<typeof authCon
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Login with email and password; returns user and Bearer token (store token, send in Authorization header). */
 export function useAuthControllerLogin<TData = Awaited<ReturnType<typeof authControllerLogin>>, TError = ErrorType<void>>(
  loginDto: BodyType<LoginDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof authControllerLogin>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Login with email and password; returns user and Bearer token (store token, send in Authorization header).
- */
-
+/** @summary Login with email and password; returns user and Bearer token (store token, send in Authorization header). */
 export function useAuthControllerLogin<TData = Awaited<ReturnType<typeof authControllerLogin>>, TError = ErrorType<void>>(
  loginDto: BodyType<LoginDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof authControllerLogin>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
@@ -289,6 +289,7 @@ export type AuthControllerLogoutQueryResult = NonNullable<Awaited<ReturnType<typ
 export type AuthControllerLogoutQueryError = ErrorType<void>
 
 
+/** @summary Logout user (client should clear stored token). */
 export function useAuthControllerLogout<TData = Awaited<ReturnType<typeof authControllerLogout>>, TError = ErrorType<void>>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof authControllerLogout>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -299,6 +300,7 @@ export function useAuthControllerLogout<TData = Awaited<ReturnType<typeof authCo
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Logout user (client should clear stored token). */
 export function useAuthControllerLogout<TData = Awaited<ReturnType<typeof authControllerLogout>>, TError = ErrorType<void>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof authControllerLogout>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -309,14 +311,12 @@ export function useAuthControllerLogout<TData = Awaited<ReturnType<typeof authCo
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Logout user (client should clear stored token). */
 export function useAuthControllerLogout<TData = Awaited<ReturnType<typeof authControllerLogout>>, TError = ErrorType<void>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof authControllerLogout>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Logout user (client should clear stored token).
- */
-
+/** @summary Logout user (client should clear stored token). */
 export function useAuthControllerLogout<TData = Awaited<ReturnType<typeof authControllerLogout>>, TError = ErrorType<void>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof authControllerLogout>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
@@ -386,9 +386,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type AuthControllerGetProfileMutationError = ErrorType<void>
 
 
-    /**
- * @summary Get current user profile
- */
+    /** @summary Get current user profile */
 export const useAuthControllerGetProfile = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof authControllerGetProfile>>, TError,void, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<

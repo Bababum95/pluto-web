@@ -22,8 +22,8 @@ import {
   ItemTitle,
 } from '@/shared/ui/item'
 import { Icon } from '@/shared/ui/icon'
-import { formatBalance } from '@/shared/lib/money/utils/formatBalance'
-import { toDecimal } from '@/shared/lib/money/utils/toDecimal'
+import { formatBalance } from '@/shared/lib/money'
+import { toDecimal } from '@/shared/lib/money'
 import { Badge } from '@/shared/ui/badge'
 import { Spinner } from '@/shared/ui/spinner'
 import {

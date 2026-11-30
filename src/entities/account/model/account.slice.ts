@@ -1,3 +1,4 @@
+import { toDecimal } from '@/shared/lib/money'
 import {
   createSlice,
   createAsyncThunk,
@@ -113,13 +114,13 @@ export const createAccount = createAsyncThunk(
         description: data.description,
         balance: {
           original: {
-            value: (data.balance || 0) / Math.pow(10, data.scale),
+            value: toDecimal(data.balance ?? 0, data.scale),
             raw: data.balance || 0,
             scale: data.scale,
             currency: currencyView,
           },
           converted: {
-            value: (data.balance || 0) / Math.pow(10, data.scale),
+            value: toDecimal(data.balance ?? 0, data.scale),
             raw: data.balance || 0,
             scale: data.scale,
             currency: currencyView,

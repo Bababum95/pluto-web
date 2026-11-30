@@ -15,6 +15,7 @@ import { TransactionTypeToggle } from '@/features/transaction-type'
 import { useAppSelector } from '@/app/store/hooks'
 import { selectAccounts } from '@/entities/account'
 import { getFormFieldErrorMessage } from '@/shared/lib/react/form/getFormFieldErrorMessage'
+import { isMoneyInput } from '@/shared/lib/money'
 import type { TransactionFormType } from '@/entities/transaction'
 
 type TransactionFormProps = {
@@ -36,7 +37,12 @@ export function TransactionForm({
   const form = useForm({
     validators: {
       onSubmit: z.object({
-        amount: z.string().min(1, { message: t('forms.validation.required') }),
+        amount: z
+          .string()
+          .min(1, { message: t('forms.validation.required') })
+          .refine((value) => value === '' || isMoneyInput(value, { positive: true }), {
+            message: t('forms.validation.invalidNumber'),
+          }),
         comment: z.string(),
         account: z.string().min(1, {
           message: t('forms.validation.required'),

@@ -104,9 +104,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type SettingsControllerFindOneMutationError = ErrorType<void>
 
 
-    /**
- * @summary Get current user settings
- */
+    /** @summary Get current user settings */
 export const useSettingsControllerFindOne = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof settingsControllerFindOne>>, TError,void, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -166,6 +164,7 @@ export type SettingsControllerUpdateQueryResult = NonNullable<Awaited<ReturnType
 export type SettingsControllerUpdateQueryError = ErrorType<void>
 
 
+/** @summary Update current user settings */
 export function useSettingsControllerUpdate<TData = Awaited<ReturnType<typeof settingsControllerUpdate>>, TError = ErrorType<void>>(
  updateSettingsDto: BodyType<UpdateSettingsDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof settingsControllerUpdate>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -176,6 +175,7 @@ export function useSettingsControllerUpdate<TData = Awaited<ReturnType<typeof se
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Update current user settings */
 export function useSettingsControllerUpdate<TData = Awaited<ReturnType<typeof settingsControllerUpdate>>, TError = ErrorType<void>>(
  updateSettingsDto: BodyType<UpdateSettingsDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof settingsControllerUpdate>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -186,14 +186,12 @@ export function useSettingsControllerUpdate<TData = Awaited<ReturnType<typeof se
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Update current user settings */
 export function useSettingsControllerUpdate<TData = Awaited<ReturnType<typeof settingsControllerUpdate>>, TError = ErrorType<void>>(
  updateSettingsDto: BodyType<UpdateSettingsDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof settingsControllerUpdate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Update current user settings
- */
-
+/** @summary Update current user settings */
 export function useSettingsControllerUpdate<TData = Awaited<ReturnType<typeof settingsControllerUpdate>>, TError = ErrorType<void>>(
  updateSettingsDto: BodyType<UpdateSettingsDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof settingsControllerUpdate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient

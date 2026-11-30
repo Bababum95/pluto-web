@@ -3,14 +3,24 @@ import { createSelector } from '@reduxjs/toolkit'
 import type { TransactionDto } from './types'
 import type { CategoryDto } from '@/entities/category'
 import type { RootState } from '@/app/store'
-import type { MoneyViewDto } from '@/shared/lib/money/types'
+import type { MoneyViewDto } from '@/shared/lib/money'
+import { sumTransactionsInCurrency } from './sum-transactions'
 
 export const selectTransactions = (state: RootState) =>
   state.transaction.transactions
 export const selectTransactionsStatus = (state: RootState) =>
   state.transaction.status
-export const selectTransactionsSummary = (state: RootState) =>
-  state.transaction.summary
+const selectReportingCurrency = (state: RootState) =>
+  state.settings?.settings?.currency ?? selectTransactions(state)[0]?.amount.converted.currency
+
+export const selectTransactionsSummary = createSelector(
+  [selectTransactions, selectReportingCurrency, (state: RootState) => state.transaction.summary],
+  (transactions, currency, summary) => {
+    if (!summary || !currency || summary.currency.code === currency.code) return summary
+    const total = sumTransactionsInCurrency(transactions, currency)
+    return { total: total.value, total_raw: total.raw, scale: total.scale, currency }
+  }
+)
 export const selectTransactionById =
   (id: string) =>
   (state: RootState): TransactionDto | undefined =>
@@ -27,30 +37,22 @@ type TransactionsByCategory = {
 }
 
 export const selectTransactionsByCategory = createSelector(
-  selectTransactions,
-  (transactions): TransactionsByCategory[] => {
-    const data: Record<string, TransactionsByCategory> = {}
+  [selectTransactions, selectReportingCurrency],
+  (transactions, currency): TransactionsByCategory[] => {
+    if (!currency) return []
+    const groups = new Map<string, Pick<TransactionsByCategory, 'category' | 'list'>>()
 
     for (const { category, ...transaction } of transactions) {
       const categoryKey = typeof category === 'string' ? category : category.id
-      const converted = transaction.amount.converted
-
-      if (!data[categoryKey]) {
-        data[categoryKey] = {
-          list: [],
-          total: 0,
-          category,
-          scale: converted.scale,
-        }
-      }
-
-      data[categoryKey].list.push(transaction)
-
-      // We assume `amount.raw` is the smallest unit (integer)
-      data[categoryKey].total += converted.raw
+      const group = groups.get(categoryKey)
+      if (group) group.list.push(transaction)
+      else groups.set(categoryKey, { category, list: [transaction] })
     }
 
-    return Object.values(data)
+    return Array.from(groups.values(), (group) => {
+      const { raw: total, scale } = sumTransactionsInCurrency(group.list, currency)
+      return { ...group, total, scale }
+    })
   }
 )
 
@@ -61,32 +63,21 @@ type TransactionsByDay = {
 }
 
 export const selectTransactionsByDay = createSelector(
-  selectTransactions,
-  (transactions): TransactionsByDay[] => {
-    const result: TransactionsByDay[] = []
-    let currentGroup: TransactionsByDay | null = null
+  [selectTransactions, selectReportingCurrency],
+  (transactions, currency): TransactionsByDay[] => {
+    if (!currency) return []
+    const groups: Omit<TransactionsByDay, 'total'>[] = []
 
     for (const transaction of transactions) {
       const date = new Date(transaction.date).toISOString().slice(0, 10)
-
-      if (!currentGroup || currentGroup.date !== date) {
-        currentGroup = {
-          date,
-          list: [],
-          total: {
-            raw: 0,
-            scale: transaction.amount.converted.scale,
-            currency: transaction.amount.converted.currency,
-          },
-        }
-
-        result.push(currentGroup)
-      }
-
-      currentGroup.list.push(transaction)
-      currentGroup.total.raw += transaction.amount.converted.raw
+      const group = groups.at(-1)
+      if (group?.date === date) group.list.push(transaction)
+      else groups.push({ date, list: [transaction] })
     }
 
-    return result
+    return groups.map((group) => ({
+      ...group,
+      total: sumTransactionsInCurrency(group.list, currency),
+    }))
   }
 )

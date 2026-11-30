@@ -1,7 +1,7 @@
-import { convertMoneyAmount } from '@/shared/lib/money/utils/convertMoneyAmount'
-import { toDecimal } from '@/shared/lib/money/utils/toDecimal'
+import { convertMoneyAmount } from '@/shared/lib/money'
+import { toDecimal } from '@/shared/lib/money'
 import type { RateDto } from '@/entities/exchange-rate'
-import type { MoneyViewCurrencyDto } from '@/shared/lib/money/types'
+import type { MoneyViewCurrencyDto } from '@/shared/lib/money'
 import type {
   AccountDto,
   CategoryDto,

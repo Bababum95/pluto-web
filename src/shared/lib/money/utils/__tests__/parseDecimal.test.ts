@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 
-import { parseDecimal } from '../parseDecimal'
+import { parseDecimal } from '@/shared/lib/money'
 
 describe('parseDecimal', () => {
   it('parses integer string', () => {

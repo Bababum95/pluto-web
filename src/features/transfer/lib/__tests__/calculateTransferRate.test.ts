@@ -1,21 +1,20 @@
-import Decimal from 'decimal.js'
+import { Decimal } from '@/shared/lib/numbers'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 import mockExchangeRates from '@/__mocks__/rates.json'
 import { calculateTransferRate } from '../calculateTransferRate'
 
-vi.mock('@/shared/lib/money/utils/calculateBaseRate', async () => {
+vi.mock('@/shared/lib/money', async () => {
   const mod = await import('@/__mocks__/features/money')
   return { calculateBaseRate: mod.calculateBaseRate }
 })
 
-const { calculateBaseRate } =
-  await import('@/shared/lib/money/utils/calculateBaseRate')
+const { calculateBaseRate } = await import('@/shared/lib/money')
 
 describe('calculateTransferRate', () => {
   beforeEach(() => {
     vi.mocked(calculateBaseRate).mockClear()
-    vi.mocked(calculateBaseRate).mockReturnValue(0.92)
+    vi.mocked(calculateBaseRate).mockReturnValue(new Decimal('0.92'))
   })
 
   it('returns base rate when from.value is null', () => {

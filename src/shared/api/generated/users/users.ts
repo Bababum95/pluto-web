@@ -103,6 +103,7 @@ export type UsersControllerCreateQueryResult = NonNullable<Awaited<ReturnType<ty
 export type UsersControllerCreateQueryError = ErrorType<void>
 
 
+/** @summary Create a new user */
 export function useUsersControllerCreate<TData = Awaited<ReturnType<typeof usersControllerCreate>>, TError = ErrorType<void>>(
  createUserDto: BodyType<CreateUserDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersControllerCreate>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -113,6 +114,7 @@ export function useUsersControllerCreate<TData = Awaited<ReturnType<typeof users
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Create a new user */
 export function useUsersControllerCreate<TData = Awaited<ReturnType<typeof usersControllerCreate>>, TError = ErrorType<void>>(
  createUserDto: BodyType<CreateUserDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersControllerCreate>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -123,14 +125,12 @@ export function useUsersControllerCreate<TData = Awaited<ReturnType<typeof users
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Create a new user */
 export function useUsersControllerCreate<TData = Awaited<ReturnType<typeof usersControllerCreate>>, TError = ErrorType<void>>(
  createUserDto: BodyType<CreateUserDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersControllerCreate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Create a new user
- */
-
+/** @summary Create a new user */
 export function useUsersControllerCreate<TData = Awaited<ReturnType<typeof usersControllerCreate>>, TError = ErrorType<void>>(
  createUserDto: BodyType<CreateUserDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersControllerCreate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
@@ -200,9 +200,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type UsersControllerFindAllMutationError = ErrorType<unknown>
 
 
-    /**
- * @summary Get all users
- */
+    /** @summary Get all users */
 export const useUsersControllerFindAll = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof usersControllerFindAll>>, TError,void, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -265,9 +263,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type UsersControllerFindByEmailMutationError = ErrorType<void>
     export type UsersControllerFindByEmailMutationVariables = {email: string}
 
-    /**
- * @summary Get a user by email
- */
+    /** @summary Get a user by email */
 export const useUsersControllerFindByEmail = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof usersControllerFindByEmail>>, TError,UsersControllerFindByEmailMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -330,9 +326,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type UsersControllerFindOneMutationError = ErrorType<void>
     export type UsersControllerFindOneMutationVariables = {id: string}
 
-    /**
- * @summary Get a user by ID
- */
+    /** @summary Get a user by ID */
 export const useUsersControllerFindOne = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof usersControllerFindOne>>, TError,UsersControllerFindOneMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -395,6 +389,7 @@ export type UsersControllerUpdateQueryResult = NonNullable<Awaited<ReturnType<ty
 export type UsersControllerUpdateQueryError = ErrorType<void>
 
 
+/** @summary Update a user by ID */
 export function useUsersControllerUpdate<TData = Awaited<ReturnType<typeof usersControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateUserDto: BodyType<UpdateUserDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersControllerUpdate>>, TError, TData>> & Pick<
@@ -406,6 +401,7 @@ export function useUsersControllerUpdate<TData = Awaited<ReturnType<typeof users
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Update a user by ID */
 export function useUsersControllerUpdate<TData = Awaited<ReturnType<typeof usersControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateUserDto: BodyType<UpdateUserDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersControllerUpdate>>, TError, TData>> & Pick<
@@ -417,15 +413,13 @@ export function useUsersControllerUpdate<TData = Awaited<ReturnType<typeof users
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Update a user by ID */
 export function useUsersControllerUpdate<TData = Awaited<ReturnType<typeof usersControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateUserDto: BodyType<UpdateUserDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersControllerUpdate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Update a user by ID
- */
-
+/** @summary Update a user by ID */
 export function useUsersControllerUpdate<TData = Awaited<ReturnType<typeof usersControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateUserDto: BodyType<UpdateUserDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersControllerUpdate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
@@ -491,6 +485,7 @@ export type UsersControllerRemoveQueryResult = NonNullable<Awaited<ReturnType<ty
 export type UsersControllerRemoveQueryError = ErrorType<void>
 
 
+/** @summary Delete a user by ID */
 export function useUsersControllerRemove<TData = Awaited<ReturnType<typeof usersControllerRemove>>, TError = ErrorType<void>>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersControllerRemove>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -501,6 +496,7 @@ export function useUsersControllerRemove<TData = Awaited<ReturnType<typeof users
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Delete a user by ID */
 export function useUsersControllerRemove<TData = Awaited<ReturnType<typeof usersControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersControllerRemove>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -511,14 +507,12 @@ export function useUsersControllerRemove<TData = Awaited<ReturnType<typeof users
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Delete a user by ID */
 export function useUsersControllerRemove<TData = Awaited<ReturnType<typeof usersControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersControllerRemove>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Delete a user by ID
- */
-
+/** @summary Delete a user by ID */
 export function useUsersControllerRemove<TData = Awaited<ReturnType<typeof usersControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersControllerRemove>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
@@ -588,6 +582,7 @@ export type UsersControllerChangePasswordQueryResult = NonNullable<Awaited<Retur
 export type UsersControllerChangePasswordQueryError = ErrorType<void>
 
 
+/** @summary Change password for the authenticated user */
 export function useUsersControllerChangePassword<TData = Awaited<ReturnType<typeof usersControllerChangePassword>>, TError = ErrorType<void>>(
  id: string,
     changePasswordDto: BodyType<ChangePasswordDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersControllerChangePassword>>, TError, TData>> & Pick<
@@ -599,6 +594,7 @@ export function useUsersControllerChangePassword<TData = Awaited<ReturnType<type
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Change password for the authenticated user */
 export function useUsersControllerChangePassword<TData = Awaited<ReturnType<typeof usersControllerChangePassword>>, TError = ErrorType<void>>(
  id: string,
     changePasswordDto: BodyType<ChangePasswordDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersControllerChangePassword>>, TError, TData>> & Pick<
@@ -610,15 +606,13 @@ export function useUsersControllerChangePassword<TData = Awaited<ReturnType<type
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Change password for the authenticated user */
 export function useUsersControllerChangePassword<TData = Awaited<ReturnType<typeof usersControllerChangePassword>>, TError = ErrorType<void>>(
  id: string,
     changePasswordDto: BodyType<ChangePasswordDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersControllerChangePassword>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Change password for the authenticated user
- */
-
+/** @summary Change password for the authenticated user */
 export function useUsersControllerChangePassword<TData = Awaited<ReturnType<typeof usersControllerChangePassword>>, TError = ErrorType<void>>(
  id: string,
     changePasswordDto: BodyType<ChangePasswordDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersControllerChangePassword>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}

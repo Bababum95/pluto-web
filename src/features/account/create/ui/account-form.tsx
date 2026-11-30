@@ -1,9 +1,9 @@
 import { useForm } from '@tanstack/react-form'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
-import type { FC } from 'react'
+import { useId, type FC } from 'react'
 
-import { FieldGroup, FieldSet } from '@/shared/ui/field'
+import { Field, FieldError, FieldGroup, FieldSet } from '@/shared/ui/field'
 import { FormField } from '@/shared/ui/forms/form-field'
 import { ColorPicker } from '@/shared/ui/color-picker'
 import { IconPicker } from '@/shared/ui/icon-picker'
@@ -11,7 +11,8 @@ import { Button } from '@/shared/ui/button'
 import { ButtonGroup } from '@/shared/ui/button-group'
 import { SelectCurrency } from '@/features/currency'
 import { MoneyInput } from '@/features/money'
-import { parseDecimal } from '@/shared/lib/money/utils/parseDecimal'
+import { isMoneyInput, parseDecimal } from '@/shared/lib/money'
+import { getFormFieldErrorMessage } from '@/shared/lib/react/form/getFormFieldErrorMessage'
 
 import type { CreateAccountDto, AccountFormValues } from '../../types'
 import { SwitchFormField } from '@/shared/ui/forms/switch-form-field'
@@ -28,6 +29,7 @@ export const AccountForm: FC<Props> = ({
   submitLabel,
 }) => {
   const { t } = useTranslation()
+  const balanceErrorId = useId()
 
   const form = useForm({
     validators: {
@@ -38,7 +40,9 @@ export const AccountForm: FC<Props> = ({
         currency: z
           .string()
           .min(1, { message: t('forms.validation.required') }),
-        balance: z.string(),
+        balance: z.string().refine((value) => isMoneyInput(value, { allowEmpty: true }), {
+          message: t('forms.validation.invalidNumber'),
+        }),
         excluded: z.boolean().optional(),
       }),
     },
@@ -62,26 +66,32 @@ export const AccountForm: FC<Props> = ({
     >
       <FieldGroup>
         <FieldSet disabled={form.state.isSubmitting}>
-          <ButtonGroup className="w-full">
-            <form.Field
-              name="balance"
-              children={(field) => (
-                <MoneyInput
-                  value={field.state.value}
-                  onChange={(value) => field.handleChange(value)}
-                />
-              )}
-            />
-            <form.Field
-              name="currency"
-              children={(field) => (
-                <SelectCurrency
-                  value={field.state.value}
-                  onChange={(value) => field.handleChange(value)}
-                />
-              )}
-            />
-          </ButtonGroup>
+          <form.Field name="balance">
+            {(field) => {
+              const error = getFormFieldErrorMessage(field.state.meta.errors)
+              return (
+                <Field>
+                  <ButtonGroup className="w-full">
+                    <MoneyInput
+                      value={field.state.value}
+                      onChange={field.handleChange}
+                      isError={!!error}
+                      aria-describedby={error ? balanceErrorId : undefined}
+                    />
+                    <form.Field name="currency">
+                      {(currency) => (
+                        <SelectCurrency
+                          value={currency.state.value}
+                          onChange={currency.handleChange}
+                        />
+                      )}
+                    </form.Field>
+                  </ButtonGroup>
+                  {error && <FieldError id={balanceErrorId}>{error}</FieldError>}
+                </Field>
+              )
+            }}
+          </form.Field>
           <form.Field
             name="name"
             children={(field) => (

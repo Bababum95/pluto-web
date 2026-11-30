@@ -103,6 +103,7 @@ export type TransferControllerCreateQueryResult = NonNullable<Awaited<ReturnType
 export type TransferControllerCreateQueryError = ErrorType<void>
 
 
+/** @summary Create a new account-to-account transfer */
 export function useTransferControllerCreate<TData = Awaited<ReturnType<typeof transferControllerCreate>>, TError = ErrorType<void>>(
  createTransferDto: BodyType<CreateTransferDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof transferControllerCreate>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -113,6 +114,7 @@ export function useTransferControllerCreate<TData = Awaited<ReturnType<typeof tr
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Create a new account-to-account transfer */
 export function useTransferControllerCreate<TData = Awaited<ReturnType<typeof transferControllerCreate>>, TError = ErrorType<void>>(
  createTransferDto: BodyType<CreateTransferDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof transferControllerCreate>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -123,14 +125,12 @@ export function useTransferControllerCreate<TData = Awaited<ReturnType<typeof tr
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Create a new account-to-account transfer */
 export function useTransferControllerCreate<TData = Awaited<ReturnType<typeof transferControllerCreate>>, TError = ErrorType<void>>(
  createTransferDto: BodyType<CreateTransferDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof transferControllerCreate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Create a new account-to-account transfer
- */
-
+/** @summary Create a new account-to-account transfer */
 export function useTransferControllerCreate<TData = Awaited<ReturnType<typeof transferControllerCreate>>, TError = ErrorType<void>>(
  createTransferDto: BodyType<CreateTransferDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof transferControllerCreate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
@@ -201,9 +201,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type TransferControllerFindAllMutationError = ErrorType<unknown>
     export type TransferControllerFindAllMutationVariables = {params?: TransferControllerFindAllParams}
 
-    /**
- * @summary Get all transfers for the current user
- */
+    /** @summary Get all transfers for the current user */
 export const useTransferControllerFindAll = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof transferControllerFindAll>>, TError,TransferControllerFindAllMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -266,9 +264,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type TransferControllerFindOneMutationError = ErrorType<void>
     export type TransferControllerFindOneMutationVariables = {id: string}
 
-    /**
- * @summary Get a transfer by ID
- */
+    /** @summary Get a transfer by ID */
 export const useTransferControllerFindOne = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof transferControllerFindOne>>, TError,TransferControllerFindOneMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -331,6 +327,7 @@ export type TransferControllerUpdateQueryResult = NonNullable<Awaited<ReturnType
 export type TransferControllerUpdateQueryError = ErrorType<void>
 
 
+/** @summary Update a transfer by ID */
 export function useTransferControllerUpdate<TData = Awaited<ReturnType<typeof transferControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateTransferDto: BodyType<UpdateTransferDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof transferControllerUpdate>>, TError, TData>> & Pick<
@@ -342,6 +339,7 @@ export function useTransferControllerUpdate<TData = Awaited<ReturnType<typeof tr
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Update a transfer by ID */
 export function useTransferControllerUpdate<TData = Awaited<ReturnType<typeof transferControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateTransferDto: BodyType<UpdateTransferDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof transferControllerUpdate>>, TError, TData>> & Pick<
@@ -353,15 +351,13 @@ export function useTransferControllerUpdate<TData = Awaited<ReturnType<typeof tr
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Update a transfer by ID */
 export function useTransferControllerUpdate<TData = Awaited<ReturnType<typeof transferControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateTransferDto: BodyType<UpdateTransferDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof transferControllerUpdate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Update a transfer by ID
- */
-
+/** @summary Update a transfer by ID */
 export function useTransferControllerUpdate<TData = Awaited<ReturnType<typeof transferControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateTransferDto: BodyType<UpdateTransferDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof transferControllerUpdate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
@@ -427,6 +423,7 @@ export type TransferControllerRemoveQueryResult = NonNullable<Awaited<ReturnType
 export type TransferControllerRemoveQueryError = ErrorType<void>
 
 
+/** @summary Delete a transfer by ID */
 export function useTransferControllerRemove<TData = Awaited<ReturnType<typeof transferControllerRemove>>, TError = ErrorType<void>>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof transferControllerRemove>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -437,6 +434,7 @@ export function useTransferControllerRemove<TData = Awaited<ReturnType<typeof tr
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Delete a transfer by ID */
 export function useTransferControllerRemove<TData = Awaited<ReturnType<typeof transferControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof transferControllerRemove>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -447,14 +445,12 @@ export function useTransferControllerRemove<TData = Awaited<ReturnType<typeof tr
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Delete a transfer by ID */
 export function useTransferControllerRemove<TData = Awaited<ReturnType<typeof transferControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof transferControllerRemove>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Delete a transfer by ID
- */
-
+/** @summary Delete a transfer by ID */
 export function useTransferControllerRemove<TData = Awaited<ReturnType<typeof transferControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof transferControllerRemove>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient

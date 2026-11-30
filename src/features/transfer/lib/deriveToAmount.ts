@@ -1,4 +1,4 @@
-import Decimal from 'decimal.js'
+import { Decimal } from '@/shared/lib/numbers'
 
 import type { FeeType } from '@/entities/transfer'
 

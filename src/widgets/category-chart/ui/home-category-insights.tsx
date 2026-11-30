@@ -5,8 +5,8 @@ import { ChartPieDonutText } from '@/shared/ui/charts/chart-pie-donut-text'
 import { Card, CardContent, CardHeader } from '@/shared/ui/card'
 import { Item, ItemActions, ItemContent, ItemTitle } from '@/shared/ui/item'
 import { Icon } from '@/shared/ui/icon'
-import { formatBalance } from '@/shared/lib/money/utils/formatBalance'
-import { toDecimal } from '@/shared/lib/money/utils/toDecimal'
+import { formatBalance } from '@/shared/lib/money'
+import { toDecimal } from '@/shared/lib/money'
 import { TimeRangeSwitcher } from '@/features/time-range'
 import { useAppSelector } from '@/app/store'
 import {
@@ -18,7 +18,8 @@ import { selectCurrency } from '@/entities/settings'
 
 export function HomeCategoryInsights() {
   const summary = useAppSelector(selectTransactionsSummary)
-  const currency = useAppSelector(selectCurrency)
+  const settingsCurrency = useAppSelector(selectCurrency)
+  const currency = summary?.currency ?? settingsCurrency
   const transactions = useAppSelector(selectTransactionsByCategory)
   const status = useAppSelector(selectTransactionsStatus)
 
@@ -50,7 +51,7 @@ export function HomeCategoryInsights() {
             )}
             total={formatBalance({
               balance: summary?.total ?? 0,
-              currency: summary?.currency ?? currency,
+              currency,
             })}
           />
         </CardContent>

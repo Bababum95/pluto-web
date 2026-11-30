@@ -3,8 +3,8 @@ import { forwardRef, useCallback, useMemo } from 'react'
 import { Input, type InputProps } from '@/shared/ui/input'
 import { cn } from '@/shared/lib'
 
-import { formatThousands } from '@/shared/lib/money/utils/formatThousands'
-import { sanitizeDecimal } from '@/shared/lib/money/utils/sanitizeDecimal'
+import { formatThousands } from '@/shared/lib/numbers'
+import { sanitizeDecimal } from '@/shared/lib/numbers'
 
 type Props = Omit<InputProps, 'onChange'> & {
   value: string
@@ -31,6 +31,7 @@ export const MoneyInput = forwardRef<HTMLInputElement, Props>(
         type="text"
         inputMode="decimal"
         value={displayValue}
+        aria-invalid={isError || props['aria-invalid']}
         className={cn(props.className, isError ? 'border-destructive' : '')}
         onChange={handleChange}
       />

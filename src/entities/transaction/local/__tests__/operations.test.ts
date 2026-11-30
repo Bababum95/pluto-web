@@ -97,10 +97,111 @@ describe('transactionLocalApi', () => {
         'temp-txn-1',
         expect.objectContaining({ amount: 50, type: 'expense' })
       )
-      expect(accountRepository.save).toHaveBeenCalled()
+      expect(accountRepository.save).toHaveBeenCalledWith(
+        expect.objectContaining({
+          balance: expect.objectContaining({
+            original: expect.objectContaining({
+              value: 950,
+              raw: 95000,
+              scale: 2,
+            }),
+          }),
+        })
+      )
 
       const saved = await transactionRepository.getById('temp-txn-1')
       expect(saved?.comment).toBe('Coffee')
+    })
+
+    it('does not save or enqueue a transaction if the updated balance overflows', async () => {
+      const maximumBalance = {
+        ...mockAccount.balance.original,
+        raw: Number.MAX_SAFE_INTEGER,
+        value: Number.MAX_SAFE_INTEGER,
+        scale: 0,
+      }
+      vi.mocked(accountRepository.getById).mockResolvedValue({
+        ...mockAccount,
+        balance: { original: maximumBalance, converted: maximumBalance },
+      })
+
+      await expect(
+        transactionLocalApi.create({
+          data: {
+            account: mockAccount.id,
+            category: mockCategory.id,
+            amount: 1,
+            scale: 0,
+            type: 'income',
+          },
+          rates: [],
+          settingsCurrency: mockSettings.currency,
+          settings: mockSettings,
+        })
+      ).rejects.toThrow()
+
+      expect.soft(await transactionRepository.getById('temp-txn-1')).toBeNull()
+      expect.soft(enqueueCreateTransaction).not.toHaveBeenCalled()
+      expect(accountRepository.save).not.toHaveBeenCalled()
+    })
+
+    it('rolls back the balance and transaction if queuing the create fails', async () => {
+      const { accountRepository: actualAccountRepository } =
+        await vi.importActual<typeof import('@/entities/account/local/repository')>(
+          '@/entities/account/local/repository'
+        )
+      await actualAccountRepository.save(mockAccount)
+      vi.mocked(accountRepository.save).mockImplementationOnce(actualAccountRepository.save)
+      vi.mocked(enqueueCreateTransaction).mockRejectedValueOnce(new Error('Outbox write failed'))
+
+      try {
+        await expect(
+          transactionLocalApi.create({
+            data: {
+              account: mockAccount.id,
+              category: mockCategory.id,
+              amount: 50,
+              scale: 0,
+              type: 'expense',
+            },
+            rates: [],
+            settingsCurrency: mockSettings.currency,
+            settings: mockSettings,
+          })
+        ).rejects.toThrow('Outbox write failed')
+
+        expect(await transactionRepository.getById('temp-txn-1')).toBeNull()
+        expect((await actualAccountRepository.getById(mockAccount.id))?.balance)
+          .toEqual(mockAccount.balance)
+      } finally {
+        await actualAccountRepository.delete(mockAccount.id)
+      }
+    })
+
+    it('rounds a half-cent expense to the account scale before updating its balance', async () => {
+      const result = await transactionLocalApi.create({
+        data: {
+          account: mockAccount.id,
+          category: mockCategory.id,
+          amount: 5,
+          scale: 3,
+          type: 'expense',
+        },
+        rates: [],
+        settingsCurrency: mockSettings.currency,
+        settings: mockSettings,
+      })
+
+      expect(result.transaction.amount.original).toMatchObject({
+        value: 0.005,
+        raw: 5,
+        scale: 3,
+      })
+      expect(result.accounts[0].balance.original).toMatchObject({
+        value: 999.99,
+        raw: 99999,
+        scale: 2,
+      })
     })
 
     it('throws when account is missing', async () => {

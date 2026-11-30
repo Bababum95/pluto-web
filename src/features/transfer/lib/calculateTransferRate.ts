@@ -1,7 +1,7 @@
-import Decimal from 'decimal.js'
+import { Decimal } from '@/shared/lib/numbers'
 
 import { stringIsValid } from '@/shared/lib'
-import { calculateBaseRate } from '@/shared/lib/money/utils/calculateBaseRate'
+import { calculateBaseRate } from '@/shared/lib/money'
 import type { RateDto } from '@/entities/exchange-rate'
 import type { FeeType } from '@/entities/transfer'
 
@@ -33,7 +33,7 @@ export function calculateTransferRate({
 
   if (!from.value || !to.value) {
     const baseRate = calculateBaseRate(rates, from.code, to.code)
-    return baseRate ? new Decimal(baseRate) : null
+    return baseRate
   }
 
   let netFrom = from.value

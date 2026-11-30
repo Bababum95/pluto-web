@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 
-import { sanitizeDecimal } from '../sanitizeDecimal'
+import { sanitizeDecimal } from '@/shared/lib/numbers'
 
 describe('sanitizeDecimal', () => {
   it('replaces comma with dot', () => {

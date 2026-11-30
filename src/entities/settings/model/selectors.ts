@@ -1,4 +1,4 @@
-import { DEFAULT_CURRENCY } from '@/shared/lib/money/constants'
+import { DEFAULT_CURRENCY } from '@/shared/lib/money'
 import type { RootState } from '@/app/store'
 
 export const selectSettings = (state: RootState) => state.settings.settings

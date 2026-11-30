@@ -104,6 +104,7 @@ export type CategoryControllerCreateQueryResult = NonNullable<Awaited<ReturnType
 export type CategoryControllerCreateQueryError = ErrorType<void>
 
 
+/** @summary Create a new category */
 export function useCategoryControllerCreate<TData = Awaited<ReturnType<typeof categoryControllerCreate>>, TError = ErrorType<void>>(
  createCategoryDto: BodyType<CreateCategoryDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof categoryControllerCreate>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -114,6 +115,7 @@ export function useCategoryControllerCreate<TData = Awaited<ReturnType<typeof ca
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Create a new category */
 export function useCategoryControllerCreate<TData = Awaited<ReturnType<typeof categoryControllerCreate>>, TError = ErrorType<void>>(
  createCategoryDto: BodyType<CreateCategoryDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof categoryControllerCreate>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -124,14 +126,12 @@ export function useCategoryControllerCreate<TData = Awaited<ReturnType<typeof ca
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Create a new category */
 export function useCategoryControllerCreate<TData = Awaited<ReturnType<typeof categoryControllerCreate>>, TError = ErrorType<void>>(
  createCategoryDto: BodyType<CreateCategoryDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof categoryControllerCreate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Create a new category
- */
-
+/** @summary Create a new category */
 export function useCategoryControllerCreate<TData = Awaited<ReturnType<typeof categoryControllerCreate>>, TError = ErrorType<void>>(
  createCategoryDto: BodyType<CreateCategoryDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof categoryControllerCreate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
@@ -201,9 +201,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type CategoryControllerFindAllMutationError = ErrorType<unknown>
 
 
-    /**
- * @summary Get all categories for the current user
- */
+    /** @summary Get all categories for the current user */
 export const useCategoryControllerFindAll = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof categoryControllerFindAll>>, TError,void, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -266,9 +264,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type CategoryControllerFindOneMutationError = ErrorType<void>
     export type CategoryControllerFindOneMutationVariables = {id: string}
 
-    /**
- * @summary Get a category by ID
- */
+    /** @summary Get a category by ID */
 export const useCategoryControllerFindOne = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof categoryControllerFindOne>>, TError,CategoryControllerFindOneMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -331,6 +327,7 @@ export type CategoryControllerUpdateQueryResult = NonNullable<Awaited<ReturnType
 export type CategoryControllerUpdateQueryError = ErrorType<void>
 
 
+/** @summary Update a category by ID */
 export function useCategoryControllerUpdate<TData = Awaited<ReturnType<typeof categoryControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateCategoryDto: BodyType<UpdateCategoryDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof categoryControllerUpdate>>, TError, TData>> & Pick<
@@ -342,6 +339,7 @@ export function useCategoryControllerUpdate<TData = Awaited<ReturnType<typeof ca
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Update a category by ID */
 export function useCategoryControllerUpdate<TData = Awaited<ReturnType<typeof categoryControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateCategoryDto: BodyType<UpdateCategoryDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof categoryControllerUpdate>>, TError, TData>> & Pick<
@@ -353,15 +351,13 @@ export function useCategoryControllerUpdate<TData = Awaited<ReturnType<typeof ca
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Update a category by ID */
 export function useCategoryControllerUpdate<TData = Awaited<ReturnType<typeof categoryControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateCategoryDto: BodyType<UpdateCategoryDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof categoryControllerUpdate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Update a category by ID
- */
-
+/** @summary Update a category by ID */
 export function useCategoryControllerUpdate<TData = Awaited<ReturnType<typeof categoryControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateCategoryDto: BodyType<UpdateCategoryDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof categoryControllerUpdate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
@@ -427,6 +423,7 @@ export type CategoryControllerRemoveQueryResult = NonNullable<Awaited<ReturnType
 export type CategoryControllerRemoveQueryError = ErrorType<void>
 
 
+/** @summary Delete a category by ID */
 export function useCategoryControllerRemove<TData = Awaited<ReturnType<typeof categoryControllerRemove>>, TError = ErrorType<void>>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof categoryControllerRemove>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -437,6 +434,7 @@ export function useCategoryControllerRemove<TData = Awaited<ReturnType<typeof ca
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Delete a category by ID */
 export function useCategoryControllerRemove<TData = Awaited<ReturnType<typeof categoryControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof categoryControllerRemove>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -447,14 +445,12 @@ export function useCategoryControllerRemove<TData = Awaited<ReturnType<typeof ca
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Delete a category by ID */
 export function useCategoryControllerRemove<TData = Awaited<ReturnType<typeof categoryControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof categoryControllerRemove>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Delete a category by ID
- */
-
+/** @summary Delete a category by ID */
 export function useCategoryControllerRemove<TData = Awaited<ReturnType<typeof categoryControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof categoryControllerRemove>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
@@ -521,6 +517,7 @@ export type CategoryControllerReorderQueryResult = NonNullable<Awaited<ReturnTyp
 export type CategoryControllerReorderQueryError = ErrorType<void>
 
 
+/** @summary Reorder categories by providing list of category IDs (index = order) */
 export function useCategoryControllerReorder<TData = Awaited<ReturnType<typeof categoryControllerReorder>>, TError = ErrorType<void>>(
  reorderCategoriesDto: BodyType<ReorderCategoriesDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof categoryControllerReorder>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -531,6 +528,7 @@ export function useCategoryControllerReorder<TData = Awaited<ReturnType<typeof c
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Reorder categories by providing list of category IDs (index = order) */
 export function useCategoryControllerReorder<TData = Awaited<ReturnType<typeof categoryControllerReorder>>, TError = ErrorType<void>>(
  reorderCategoriesDto: BodyType<ReorderCategoriesDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof categoryControllerReorder>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -541,14 +539,12 @@ export function useCategoryControllerReorder<TData = Awaited<ReturnType<typeof c
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Reorder categories by providing list of category IDs (index = order) */
 export function useCategoryControllerReorder<TData = Awaited<ReturnType<typeof categoryControllerReorder>>, TError = ErrorType<void>>(
  reorderCategoriesDto: BodyType<ReorderCategoriesDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof categoryControllerReorder>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Reorder categories by providing list of category IDs (index = order)
- */
-
+/** @summary Reorder categories by providing list of category IDs (index = order) */
 export function useCategoryControllerReorder<TData = Awaited<ReturnType<typeof categoryControllerReorder>>, TError = ErrorType<void>>(
  reorderCategoriesDto: BodyType<ReorderCategoriesDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof categoryControllerReorder>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient

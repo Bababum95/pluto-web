@@ -105,6 +105,7 @@ export type TransactionControllerCreateQueryResult = NonNullable<Awaited<ReturnT
 export type TransactionControllerCreateQueryError = ErrorType<void>
 
 
+/** @summary Create a new transaction */
 export function useTransactionControllerCreate<TData = Awaited<ReturnType<typeof transactionControllerCreate>>, TError = ErrorType<void>>(
  createTransactionDto: BodyType<CreateTransactionDto>, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof transactionControllerCreate>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -115,6 +116,7 @@ export function useTransactionControllerCreate<TData = Awaited<ReturnType<typeof
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Create a new transaction */
 export function useTransactionControllerCreate<TData = Awaited<ReturnType<typeof transactionControllerCreate>>, TError = ErrorType<void>>(
  createTransactionDto: BodyType<CreateTransactionDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof transactionControllerCreate>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -125,14 +127,12 @@ export function useTransactionControllerCreate<TData = Awaited<ReturnType<typeof
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Create a new transaction */
 export function useTransactionControllerCreate<TData = Awaited<ReturnType<typeof transactionControllerCreate>>, TError = ErrorType<void>>(
  createTransactionDto: BodyType<CreateTransactionDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof transactionControllerCreate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Create a new transaction
- */
-
+/** @summary Create a new transaction */
 export function useTransactionControllerCreate<TData = Awaited<ReturnType<typeof transactionControllerCreate>>, TError = ErrorType<void>>(
  createTransactionDto: BodyType<CreateTransactionDto>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof transactionControllerCreate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
@@ -205,6 +205,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type TransactionControllerFindAllMutationVariables = {params?: TransactionControllerFindAllParams}
 
     /**
+ * Optional query filters: dateFrom, dateTo (period), type, category, account. Any combination is supported.
  * @summary Get all transactions for the current user
  */
 export const useTransactionControllerFindAll = <TError = ErrorType<unknown>,
@@ -269,9 +270,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type TransactionControllerFindOneMutationError = ErrorType<void>
     export type TransactionControllerFindOneMutationVariables = {id: string}
 
-    /**
- * @summary Get a transaction by ID
- */
+    /** @summary Get a transaction by ID */
 export const useTransactionControllerFindOne = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof transactionControllerFindOne>>, TError,TransactionControllerFindOneMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -338,6 +337,7 @@ export type TransactionControllerUpdateQueryResult = NonNullable<Awaited<ReturnT
 export type TransactionControllerUpdateQueryError = ErrorType<void>
 
 
+/** @summary Update a transaction by ID */
 export function useTransactionControllerUpdate<TData = Awaited<ReturnType<typeof transactionControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateTransactionDto: BodyType<UpdateTransactionDto>,
@@ -350,6 +350,7 @@ export function useTransactionControllerUpdate<TData = Awaited<ReturnType<typeof
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Update a transaction by ID */
 export function useTransactionControllerUpdate<TData = Awaited<ReturnType<typeof transactionControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateTransactionDto: BodyType<UpdateTransactionDto>,
@@ -362,16 +363,14 @@ export function useTransactionControllerUpdate<TData = Awaited<ReturnType<typeof
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Update a transaction by ID */
 export function useTransactionControllerUpdate<TData = Awaited<ReturnType<typeof transactionControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateTransactionDto: BodyType<UpdateTransactionDto>,
     params?: TransactionControllerUpdateParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof transactionControllerUpdate>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Update a transaction by ID
- */
-
+/** @summary Update a transaction by ID */
 export function useTransactionControllerUpdate<TData = Awaited<ReturnType<typeof transactionControllerUpdate>>, TError = ErrorType<void>>(
  id: string,
     updateTransactionDto: BodyType<UpdateTransactionDto>,
@@ -438,6 +437,7 @@ export type TransactionControllerRemoveQueryResult = NonNullable<Awaited<ReturnT
 export type TransactionControllerRemoveQueryError = ErrorType<void>
 
 
+/** @summary Delete a transaction by ID */
 export function useTransactionControllerRemove<TData = Awaited<ReturnType<typeof transactionControllerRemove>>, TError = ErrorType<void>>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof transactionControllerRemove>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -448,6 +448,7 @@ export function useTransactionControllerRemove<TData = Awaited<ReturnType<typeof
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Delete a transaction by ID */
 export function useTransactionControllerRemove<TData = Awaited<ReturnType<typeof transactionControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof transactionControllerRemove>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -458,14 +459,12 @@ export function useTransactionControllerRemove<TData = Awaited<ReturnType<typeof
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Delete a transaction by ID */
 export function useTransactionControllerRemove<TData = Awaited<ReturnType<typeof transactionControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof transactionControllerRemove>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Delete a transaction by ID
- */
-
+/** @summary Delete a transaction by ID */
 export function useTransactionControllerRemove<TData = Awaited<ReturnType<typeof transactionControllerRemove>>, TError = ErrorType<void>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof transactionControllerRemove>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient

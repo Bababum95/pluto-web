@@ -32,7 +32,7 @@ import {
   setCurrent,
   updateTransaction,
 } from '@/entities/transaction'
-import { parseDecimal } from '@/shared/lib/money/utils/parseDecimal'
+import { parseDecimal } from '@/shared/lib/money'
 import type { TransactionFormType } from '@/entities/transaction'
 
 export type EditTransactionPageProps = {

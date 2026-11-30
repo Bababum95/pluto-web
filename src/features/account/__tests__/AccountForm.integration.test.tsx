@@ -1,5 +1,5 @@
 import userEvent from '@testing-library/user-event'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { waitFor } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 
@@ -13,6 +13,41 @@ import { mockCurrency } from '@/testing/data/currency'
 import { AccountForm } from '../create'
 
 describe('AccountForm (integration)', () => {
+  it('shows a validation error for an incomplete signed balance and accepts it after correction', async () => {
+    const onSubmit = vi.fn().mockResolvedValue(undefined)
+    const user = userEvent.setup()
+    const { getByPlaceholderText, getByRole } = renderWithProviders(
+      <AccountForm
+        defaultValues={{
+          name: 'Savings',
+          color: '#00a4e8',
+          icon: 'wallet',
+          currency: mockCurrency.id,
+          balance: '',
+        }}
+        onSubmit={onSubmit}
+      />
+    )
+    const balance = getByPlaceholderText('0')
+    const submit = getByRole('button', { name: 'Create account' })
+
+    await user.type(balance, '-')
+    expect(balance).toHaveValue('-')
+    await user.click(submit)
+
+    await waitFor(() => expect(balance).toBeInvalid())
+    expect(onSubmit).not.toHaveBeenCalled()
+
+    await user.type(balance, '12.50')
+    await user.click(submit)
+
+    await waitFor(() =>
+      expect(onSubmit).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({ balance: -1250, scale: 2 })
+      )
+    )
+  })
+
   it('submit: fills name, calls POST /accounts, store updated on success', async () => {
     const newAccount = {
       ...mockAccount,

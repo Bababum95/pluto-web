@@ -1,7 +1,7 @@
 import { MultiplicationSignIcon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { type FC, useRef } from 'react'
-import { Decimal } from 'decimal.js'
+import { Decimal, parseInputDecimal } from '@/shared/lib/numbers'
 
 import { selectCurrency } from '@/entities/settings'
 import { useAppSelector } from '@/app/store/hooks'
@@ -10,7 +10,7 @@ import { FieldError, Field, FieldLabel } from '@/shared/ui/field'
 import { Button } from '@/shared/ui/button'
 import type { InputProps } from '@/shared/ui/input'
 
-import { formatThousands } from '@/shared/lib/money/utils/formatThousands'
+import { formatThousands } from '@/shared/lib/numbers'
 
 import { MoneyInput } from './MoneyInput'
 
@@ -29,13 +29,8 @@ type Props = Omit<InputProps, 'onChange'> & {
 const PRESET_MULTIPLIERS = [1000, 10000, 100000]
 
 function getBaseAmount(value: string): Decimal {
-  const parsed = parseFloat(value)
-
-  if (Number.isNaN(parsed) || parsed === 0) {
-    return new Decimal(1)
-  }
-
-  return new Decimal(value)
+  const parsed = parseInputDecimal(value)
+  return !parsed || parsed.isZero() ? new Decimal(1) : parsed
 }
 
 function getMultipliedAmount(value: string, multiplier: number): string {

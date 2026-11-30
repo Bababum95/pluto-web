@@ -22,7 +22,7 @@ import {
   DropdownMenuTrigger,
 } from '@/shared/ui/dropdown-menu'
 import { Spinner } from '@/shared/ui/spinner'
-import { formatBalance } from '@/features/money'
+import { formatBalance } from '@/shared/lib/money'
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks'
 import {
   deleteTransaction,

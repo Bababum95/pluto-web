@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
@@ -6,11 +6,17 @@ import { http, HttpResponse } from 'msw'
 import { renderWithProviders } from '@/testing/render'
 import { server } from '@/testing/server'
 import { createStore } from '@/app/store'
-import { createTransfer } from '@/entities/transfer'
-import { TransferForm } from '@/features/transfer'
-import { mockAccount, mockAccountSummary } from '@/testing/data/account'
-import { createMockAccount } from '@/testing/data/account'
-import { mockExchangeRate } from '@/testing/data/exchange-rate'
+import { createTransfer, type CreateTransferDto } from '@/entities/transfer'
+import { DEFAULT_TRANSFER_FORM_VALUES, TransferForm } from '@/features/transfer'
+import {
+  createMockAccount,
+  mockAccount,
+  mockAccountSummary,
+} from '@/testing/data/account'
+import {
+  createMockExchangeRate,
+  mockExchangeRate,
+} from '@/testing/data/exchange-rate'
 import { createMockTransfer } from '@/testing/data/transfer'
 
 const account2 = createMockAccount({
@@ -20,6 +26,149 @@ const account2 = createMockAccount({
 })
 
 describe('TransferForm (integration)', () => {
+  it('allows correcting the fee after it makes the derived amount invalid', async () => {
+    const onSubmit = vi
+      .fn<(values: CreateTransferDto) => Promise<void>>()
+      .mockResolvedValue(undefined)
+    const user = userEvent.setup()
+    const { getByDisplayValue, getByRole } = renderWithProviders(
+      <TransferForm
+        defaultValues={{
+          ...DEFAULT_TRANSFER_FORM_VALUES,
+          fromAccount: mockAccount.id,
+          toAccount: account2.id,
+          fromAmount: '2',
+          rate: '1',
+          fee: '3',
+          feeType: 'from_currency',
+        }}
+        onSubmit={onSubmit}
+      />,
+      {
+        preloadedState: {
+          account: {
+            accounts: [mockAccount, account2],
+            summary: mockAccountSummary,
+            status: 'success',
+          },
+        },
+      }
+    )
+    const submit = getByRole('button', { name: 'Create transfer' })
+    await user.click(submit)
+    expect(getByRole('alert')).toHaveTextContent('Invalid number')
+    expect(onSubmit).not.toHaveBeenCalled()
+
+    const fee = getByDisplayValue('3')
+    await user.clear(fee)
+    await user.type(fee, '1')
+    await user.click(submit)
+
+    await waitFor(() =>
+      expect(onSubmit).toHaveBeenCalledExactlyOnceWith({
+        rate: 1,
+        from: { account: mockAccount.id, value: 2, scale: 0 },
+        to: { account: account2.id, value: 1, scale: 0 },
+        fee: { value: 1, scale: 0 },
+      })
+    )
+  })
+
+  it.each([
+    {
+      automatic: 'destination amount',
+      values: { fromAmount: '10' },
+      expected: { from: 10, to: 10 / 3 },
+    },
+    {
+      automatic: 'source amount',
+      values: { toAmount: '100', rate: '3' },
+      expected: { from: 100 / 3, to: 100 },
+    },
+    {
+      automatic: 'fee in source currency',
+      values: {
+        fromAmount: '10',
+        toAmount: '29',
+        rate: '3',
+        fee: '1',
+        feeType: 'to_currency' as const,
+      },
+      expected: { from: 10, to: 29, fee: 1 / 3 },
+    },
+  ])(
+    'submits a repeating decimal in the $automatic',
+    async ({ values, expected }) => {
+      const plnAmount = {
+        ...mockAccount.balance.original,
+        currency: { id: 'pln', code: 'PLN', symbol: 'zł', decimal_digits: 2 },
+      }
+      const plnAccount = createMockAccount({
+        id: 'account-pln',
+        name: 'PLN account',
+        balance: { original: plnAmount, converted: plnAmount },
+      })
+      const onSubmit = vi
+        .fn<(values: CreateTransferDto) => Promise<void>>()
+        .mockResolvedValue(undefined)
+      const user = userEvent.setup()
+      const { getByRole } = renderWithProviders(
+        <TransferForm
+          defaultValues={{
+            ...DEFAULT_TRANSFER_FORM_VALUES,
+            fromAccount: plnAccount.id,
+            toAccount: mockAccount.id,
+            ...values,
+          }}
+          onSubmit={onSubmit}
+        />,
+        {
+          preloadedState: {
+            account: {
+              accounts: [plnAccount, mockAccount],
+              summary: mockAccountSummary,
+              status: 'success',
+            },
+            exchangeRate: {
+              rates: [
+                mockExchangeRate,
+                createMockExchangeRate({
+                  id: 'rate-pln',
+                  code: 'PLN',
+                  value: 3,
+                }),
+              ],
+              status: 'success',
+            },
+          },
+        }
+      )
+
+      await user.click(getByRole('button', { name: 'Create transfer' }))
+
+      await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1))
+      const [dto] = onSubmit.mock.calls[0]
+      expect(dto.from.account).toBe(plnAccount.id)
+      expect(dto.to.account).toBe(mockAccount.id)
+
+      function expectSerializable(
+        amount: { value: number; scale: number } | undefined,
+        expectedValue: number
+      ) {
+        if (!amount) throw new Error('Expected a serialized transfer amount')
+
+        expect(Number.isSafeInteger(amount.value)).toBe(true)
+        expect(Number.isInteger(amount.scale)).toBe(true)
+        expect(amount.scale).toBeGreaterThanOrEqual(0)
+        expect(amount.scale).toBeLessThanOrEqual(18)
+        expect(amount.value / 10 ** amount.scale).toBeCloseTo(expectedValue, 2)
+      }
+      expectSerializable(dto.from, expected.from)
+      expectSerializable(dto.to, expected.to)
+      if (expected.fee !== undefined) expectSerializable(dto.fee, expected.fee)
+    }
+  )
+
   it('submit: fills fromAmount, calls POST /transfers, store updated on success', async () => {
     const newTransfer = createMockTransfer({ id: 'transfer-new' })
     server.use(

@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest'
 import { createMockAccount } from '@/testing/data/account'
 import { mockCurrency } from '@/testing/data/currency'
 import type { RateDto } from '@/entities/exchange-rate'
-import type { MoneyViewCurrencyDto } from '@/shared/lib/money/types'
+import type { MoneyViewCurrencyDto } from '@/shared/lib/money'
 
 import {
   applyTransactionDeltaToAccount,

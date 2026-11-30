@@ -15,7 +15,7 @@ export interface CreateTransactionDto {
   comment?: string;
   /** Account ID */
   account: string;
-  /** Amount (decimal). Negative for expense, positive for income. */
+  /** Amount  */
   amount: number;
   /**
      * Decimal places (scale)
